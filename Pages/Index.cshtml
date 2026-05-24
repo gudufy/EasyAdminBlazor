@@ -1,0 +1,101 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "首页";
+}
+
+<!-- Hero 区域 -->
+<div class="hero-section fade-up">
+    <div class="container px-4 py-5">
+        <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+            <div class="col-lg-12 fade-up delay-2">
+                <h1 class="display-4 fw-bold mb-4 text-white">EasyAdminBlazor</h1>
+                <p class="lead text-white-50 mb-4" style="font-size: 1.25rem;">
+                    基于 .NET 10 + Blazor 技术栈的企业级后台管理框架，由 BootstrapBlazor 组件库驱动 UI，FreeSql 提供数据访问能力。功能全面、开箱即用、扩展灵活，完美兼容 PC 端与移动端小屏设备，是个人开发者接私活、外包项目的利器。
+                </p>
+                <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+                    <a href="https://easyadmim.wang-zhan.com.cn/Admin/P0oVE6Di" target="_blank" class="btn btn-primary btn-lg px-5 me-md-2">
+                        <i class="bi bi-play-fill"></i> 在线演示
+                    </a>
+                    <a href="https://easyadmim.wang-zhan.com.cn/Pay" target="_blank" class="btn btn-outline-light btn-lg px-5">
+                        <i class="bi bi-book"></i> 付费获取完整源码
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 核心特性区域 -->
+<div class="container features-section">
+    <h2 class="text-center section-title fade-up">✨ 核心特性</h2>
+
+    <!-- 模块化架构表格 -->
+    <div class="feature-table fade-up delay-1">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th colspan="2">🧩 基础模块</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="feature-module-name">用户管理</td><td class="feature-module-desc">用户增删改查、状态管理、多端登录检测</td></tr>
+                <tr><td class="feature-module-name">角色管理</td><td class="feature-module-desc">基于角色的权限分配、管理员标识</td></tr>
+                <tr><td class="feature-module-name">菜单管理</td><td class="feature-module-desc">无限级菜单树、按钮级权限、可视化配置</td></tr>
+                <tr><td class="feature-module-name">组织架构</td><td class="feature-module-desc">树形部门管理、数据权限隔离</td></tr>
+                <tr><td class="feature-module-name">配置管理</td><td class="feature-module-desc">系统参数动态配置，支持数据库存储</td></tr>
+                <tr><td class="feature-module-name">字典管理</td><td class="feature-module-desc">通用字典表，支持下拉/多选/级联</td></tr>
+                <tr><td class="feature-module-name">日志管理</td><td class="feature-module-desc">操作日志、登录日志、错误日志，自动记录</td></tr>
+                <tr><td class="feature-module-name">文件管理</td><td class="feature-module-desc">本地文件上传/下载、图片压缩/WebP 转换、分组管理</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 多租户 -->
+    <div class="feature-table fade-up delay-2">
+        <table class="table">
+            <thead>
+                <tr><th colspan="2">🌐 多租户（SaaS）</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="feature-module-name">独立数据库</td><td class="feature-module-desc">租户使用独立数据库</td></tr>
+                <tr><td class="feature-module-name">按域名解析</td><td class="feature-module-desc">根据请求的 Host 自动识别当前租户，零配置切换</td></tr>
+                <tr><td class="feature-module-name">菜单权限隔离</td><td class="feature-module-desc">每个租户可独立分配功能菜单</td></tr>
+                <tr><td class="feature-module-name">文件存储隔离</td><td class="feature-module-desc">上传文件按租户 code 分目录存储</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 可插拔扩展 -->
+    <div class="section-subtitle fade-up">
+        <h3>🔌 可插拔扩展</h3>
+    </div>
+    <div class="row extensions-grid fade-up delay-1">
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Mail</div><p class="extension-desc">SMTP 邮件发送</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Captcha</div><p class="extension-desc">表单验证码</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Redis</div><p class="extension-desc">Redis 缓存/消息持久化</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.FusionCache</div><p class="extension-desc">混合缓存加速</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Chat</div><p class="extension-desc">实时聊天插件</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.MultiTenant</div><p class="extension-desc">多租户支持</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Scheduler</div><p class="extension-desc">后台任务调度</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.HtmlEditor</div><p class="extension-desc">TinyMCE 富文本编辑器</p></div></div>
+        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.WeChat</div><p class="extension-desc">微信小程序、微信支付集成</p></div></div>
+    </div>
+
+    <!-- 安全特性 -->
+    <div class="section-subtitle fade-up">
+        <h3>🛡️ 安全特性</h3>
+    </div>
+    <div class="security-badges fade-up delay-2">
+        <span class="badge-security">🔐 密码 PBKDF2 加密存储</span>
+        <span class="badge-security">🍪 Cookie 认证 + AES 加密</span>
+        <span class="badge-security">🛡️ CSRF 防护（Antiforgery Token）</span>
+        <span class="badge-security">🔑 管理后台路由加密</span>
+        <span class="badge-security">📋 操作日志审计</span>
+        <span class="badge-security-light">🔒 登录失败次数限制 + 验证码</span>
+    </div>
+</div>
+
+@section Scripts {
+
+}

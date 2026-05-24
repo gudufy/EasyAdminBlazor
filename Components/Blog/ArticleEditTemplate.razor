@@ -1,0 +1,67 @@
+﻿<Tab IsCard>
+    <TabItem Text="随笔">
+        <div class="row form-inline g-3">
+            <div class="col-12 col-sm-6 col-md-6">
+                <AdminSelectEntity TItem="Classify" TKey="long?" @bind-Value="Model.ClassifyId" GetText="e => e.ClassifyName" ShowSearch />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="Model.Title" type="text" maxlength="200" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <MultiSelect @bind-Value="Model.ArticleType" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="Model.Keywords" type="text" maxlength="400" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <AdminDictSelect @bind-Value="Model.Source" ParentName="GENDER" />
+            </div>
+            <div class="col-12">
+                <Textarea @bind-Value="Model.Excerpt" maxlength="500"></Textarea>
+            </div>
+            <div class="col-6">
+                <AdminFileInput @bind-Value="Model.Thumbnail" />
+            </div>
+            <div class="col-6">
+                <DateTimePicker @bind-Value="Model.PublishTime" DisplayText="发布时间" IsEditable />
+            </div>
+            <div class="col-12">
+                <AdminEditor @bind-Value="Model.Content" />
+            </div>
+        </div>
+    </TabItem>
+    <TabItem Text="设置">
+        <div class="row form-inline g-3">
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="Model.ViewHits" type="number" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="Model.CommentQuantity" type="number" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <Switch @bind-Value="Model.IsAudit" OnColor="Color.Success" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <Switch @bind-Value="Model.Recommend" OnColor="Color.Success" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <Switch @bind-Value="Model.IsStickie" OnColor="Color.Success" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="Model.WordNumber" type="number" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="Model.ReadingTime" type="number" />
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <Switch @bind-Value="Model.Commentable" OnColor="Color.Success" />
+            </div>
+        </div>
+    </TabItem>
+</Tab>
+
+@code {
+    [Parameter]
+    [NotNull]
+    public Article? Model { get; set; }
+}

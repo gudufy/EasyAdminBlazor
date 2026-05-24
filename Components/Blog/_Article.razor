@@ -1,0 +1,40 @@
+@page "/Blog/Article"
+<AdminTable TItem="Article" TKey="long" OnBeforeQuery="OnBeforeQuery" EditDialogSize="Size.ExtraLarge" ShowImportButton ShowExportButton ShowExtendButtons IsPagination ShowSearch ShowAdvancedSearch IsMultipleSelect>
+    <TableColumns>
+        <TableColumn @bind-Field="context.ClassifyId"  Text="随笔专栏" Filterable="true">
+            <Template Context="v">@v.Row.Classify?.ClassifyName</Template>
+            <FilterTemplate>
+                <FilterProvider>
+                    <AdminSelectEntityFilter TItem="Classify" GetText="x => x.ClassifyName" />
+                </FilterProvider>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="context.Title"  Text="标题" Filterable="true" Searchable="true">
+            <FilterTemplate>
+                <FilterProvider>
+                    <AdminSelectEntityFilterGeneric TItem="Classify" TKey="string" FilterAction="FilterAction.Contains" GetValue="a=>a.ClassifyName" GetText="x => x.ClassifyName" />
+                </FilterProvider>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="context.ArticleType" Text="类型" ComponentType="typeof(MultiSelect<ArticleType>)" Filterable="true" Searchable="true">
+            <FilterTemplate>
+                <FilterProvider ShowMoreButton="false">
+                    <AdminMultiSelectFilter TValue="ArticleType" />
+                </FilterProvider>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="context.ViewHits"  Text="浏览量" Filterable="true" />
+        <TableColumn @bind-Field="context.CommentQuantity"  Text="评论数量" Filterable="true" />
+        <TableColumn @bind-Field="context.CreatedTime"  Text="创建时间" Filterable="true" />
+    </TableColumns>
+    <EditTemplate>
+        <ArticleEditTemplate Model="context" />
+    </EditTemplate>
+</AdminTable>
+
+@code {
+    private void OnBeforeQuery(AdminQueryEventArgs<Article> e)
+    {
+        e.Select.Include(a => a.Classify);
+    }
+}

@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme='light'>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="admin template,bootstrap,blazor,wasm,webassembly,UI,netcore,web,assembly">
+    <meta name="description" content="基于Bootstrap和Freesql的后台系统，用于研发企业级中后台产品。">
+    <meta name="author" content="gudufy (84383822@qq.com) www.wang-zhan.com.cn">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="favicon.png"> 
+    <base href="/" />
+    <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor.FontAwesome/css/font-awesome.min.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor/css/bootstrap.blazor.bundle.min.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/EasyAdminBlazor/ant.css"]">
+    <link rel="stylesheet" href="@Assets["_content/EasyAdminBlazor/adminblazor.css"]" />
+    <link rel="stylesheet" href="@Assets["EasyAdminBlazor.styles.css"]" />
+    <link rel="stylesheet" href="@Assets["EasyAdminBlazorDemo.styles.css"]" />
+    <title>后台管理系统 - EasyAdminBlazor</title>
+    <ImportMap></ImportMap>
+    <HeadOutlet @rendermode="new InteractiveServerRenderMode(false)" />
+</head>
+
+<body>
+    <Routes @rendermode="new InteractiveServerRenderMode(false)" />
+
+    <ReconnectorOutlet ReconnectInterval="5000" @rendermode="new InteractiveServerRenderMode(false)" />
+
+    <script Src="_content/BootstrapBlazor/js/bootstrap.blazor.bundle.min.js"></script>
+    <script src="_framework/blazor.web.js"></script>
+    <script src="@Assets["_content/EasyAdminBlazor/adminblazor.js"]"></script>
+    <script Src="@Assets["_content/EasyAdminBlazor.HtmlEditor/TinyMCEEditor.razor.js"]"></script>
+</body>
+
+</html>
