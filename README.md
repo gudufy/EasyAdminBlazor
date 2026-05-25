@@ -93,7 +93,7 @@
 - MySQL 8.0+（或其他 FreeSql 支持的数据库）
 - （可选）Redis
 
-### 第一步：创建项目
+### 第一步：创建项目 或 直接下载本仓库运行即可！
 
 ```bash
 dotnet new web -n YourProjectName
