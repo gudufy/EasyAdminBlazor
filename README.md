@@ -12,15 +12,15 @@
 
 核心功能与扩展功能解耦，通过 NuGet 扩展按需安装，避免功能臃肿：
 
-| 模块 | 说明 |
-|------|------|
-| 用户管理 | 用户增删改查、状态管理、多端登录检测 |
-| 角色管理 | 基于角色的权限分配、管理员标识 |
-| 菜单管理 | 无限级菜单树、按钮级权限、可视化配置 |
-| 组织架构 | 树形部门管理、数据权限隔离 |
-| 配置管理 | 系统参数动态配置，支持数据库存储 |
-| 字典管理 | 通用字典表，支持下拉/多选/级联 |
-| 日志管理 | 操作日志、登录日志、错误日志，自动记录 |
+| 模块     | 说明                                            |
+| -------- | ----------------------------------------------- |
+| 用户管理 | 用户增删改查、状态管理、多端登录检测            |
+| 角色管理 | 基于角色的权限分配、管理员标识                  |
+| 菜单管理 | 无限级菜单树、按钮级权限、可视化配置            |
+| 组织架构 | 树形部门管理、数据权限隔离                      |
+| 配置管理 | 系统参数动态配置，支持数据库存储                |
+| 字典管理 | 通用字典表，支持下拉/多选/级联                  |
+| 日志管理 | 操作日志、登录日志、错误日志，自动记录          |
 | 文件管理 | 本地文件上传/下载、图片压缩/WebP 转换、分组管理 |
 
 ### 🌐 多租户（SaaS）
@@ -46,17 +46,17 @@
 
 通过扩展项目按需添加能力：
 
-| 扩展 | 功能 |
-|------|------|
-| `EasyAdminBlazor.Mail` | SMTP 邮件发送 |
-| `EasyAdminBlazor.Captcha` | 表单验证码 |
-| `EasyAdminBlazor.Redis` | Redis 缓存/消息持久化 |
-| `EasyAdminBlazor.FusionCache` | 混合缓存加速 |
-| `EasyAdminBlazor.Chat` | 实时聊天插件 |
-| `EasyAdminBlazor.MultiTenant` | 多租户支持 |
-| `EasyAdminBlazor.Scheduler` | 后台任务调度 |
-| `EasyAdminBlazor.HtmlEditor` | TinyMCE 富文本编辑器 |
-| `EasyAdminBlazor.WeChat` | 微信小程序、微信支付集成 |
+| 扩展                          | 功能                     |
+| ----------------------------- | ------------------------ |
+| `EasyAdminBlazor.Mail`        | SMTP 邮件发送            |
+| `EasyAdminBlazor.Captcha`     | 表单验证码               |
+| `EasyAdminBlazor.Redis`       | Redis 缓存/消息持久化    |
+| `EasyAdminBlazor.FusionCache` | 混合缓存加速             |
+| `EasyAdminBlazor.Chat`        | 实时聊天插件             |
+| `EasyAdminBlazor.MultiTenant` | 多租户支持               |
+| `EasyAdminBlazor.Scheduler`   | 后台任务调度             |
+| `EasyAdminBlazor.HtmlEditor`  | TinyMCE 富文本编辑器     |
+| `EasyAdminBlazor.WeChat`      | 微信小程序、微信支付集成 |
 
 ### 🛡️ 安全特性
 
@@ -71,17 +71,17 @@
 
 ## 🏗️ 技术栈
 
-| 层级 | 技术 |
-|------|------|
-| 框架 | .NET 10 |
-| UI | Blazor Server / BootstrapBlazor |
-| ORM | FreeSql（支持 MySQL、Sqlite、PostgreSQL、SQL Server 等） |
-| 实时通信 | SignalR |
-| 认证 | Cookie Authentication + ASP.NET Core Identity |
-| 缓存 | IMemoryCache / Redis / FusionCache |
-| 任务调度 | FreeScheduler |
-| 图片处理 | SixLabors.ImageSharp |
-| ID 生成 | Yitter 雪花算法 |
+| 层级     | 技术                                                     |
+| -------- | -------------------------------------------------------- |
+| 框架     | .NET 10                                                  |
+| UI       | Blazor Server / BootstrapBlazor                          |
+| ORM      | FreeSql（支持 MySQL、Sqlite、PostgreSQL、SQL Server 等） |
+| 实时通信 | SignalR                                                  |
+| 认证     | Cookie Authentication + ASP.NET Core Identity            |
+| 缓存     | IMemoryCache / Redis / FusionCache                       |
+| 任务调度 | FreeScheduler                                            |
+| 图片处理 | SixLabors.ImageSharp                                     |
+| ID 生成  | Yitter 雪花算法                                          |
 
 ---
 
@@ -93,14 +93,24 @@
 - MySQL 8.0+（或其他 FreeSql 支持的数据库）
 - （可选）Redis
 
-### 第一步：创建项目 或 直接下载本仓库运行即可！
+### 全新项目
 
 ```bash
-dotnet new web -n YourProjectName
-cd YourProjectName
+# 安装模板包
+dotnet new install EasyAdminBlazor.Templates
+
+# 使用模板创建项目
+dotnet new easyadmin -n MyProjectName
+
+# 进入项目运行
+cd MyProjectName
+dotnet run
 ```
 
-### 第二步：安装 NuGet 包
+### 现有项目
+
+### 第一步：安装 NuGet 包
+
 ```bash
 # 核心包（必须）
 dotnet add package EasyAdminBlazor
@@ -112,7 +122,8 @@ dotnet add package FreeSql.Provider.Sqlite     # SQLite
 dotnet add package FreeSql.Provider.PostgreSQL # PostgreSQL
 ```
 
-### 第三步：配置 Program.cs
+### 第二步：配置 Program.cs
+
 ```bash
 var builder = WebApplication.CreateBuilder(args);
 
@@ -193,7 +204,8 @@ app.UseEasyAdminBlazor();
 app.Run();
 ```
 
-### 第四步：`appsettings.json` 完整配置示例
+### 第三步：`appsettings.json` 完整配置示例
+
 ```bash
 {
   "ConnectionStrings": {
@@ -275,7 +287,8 @@ app.Run();
 }
 ```
 
-### 第五步：在根目录的Components文件夹下添加 App.razor 页面
+### 第四步：在根目录的Components文件夹下添加 App.razor 页面
+
 ```bash
 <!DOCTYPE html>
 <html lang="en" data-bs-theme='light'>
@@ -290,7 +303,7 @@ app.Run();
     <meta name="author" content="gudufy (84383822@qq.com) www.wang-zhan.com.cn">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="favicon.png"> 
+    <link rel="apple-touch-icon" href="favicon.png">
     <base href="/" />
     <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor.FontAwesome/css/font-awesome.min.css"]" />
     <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor/css/bootstrap.blazor.bundle.min.css"]" />
@@ -317,7 +330,8 @@ app.Run();
 </html>
 ```
 
-### 第六步：在根目录的Components文件夹下添加 Routes.razor 页面
+### 第五步：在根目录的Components文件夹下添加 Routes.razor 页面
+
 ```bash
 <Router AppAssembly="@typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(MainLayout).Assembly }">
     <Found Context="routeData">
@@ -326,7 +340,8 @@ app.Run();
 </Router>
 ```
 
-### 第六步：运行项目
+### 第七步：运行项目
+
 ```bash
 dotnet run
 ```
