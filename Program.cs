@@ -12,6 +12,7 @@ var configuration = builder.Configuration;
 
 builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
 {
+    CopyRight = "Copyright © 2025-2026 EasyAdminBlazor. All rights reserved.",    // 版权信息，显示在登录页和后台页脚
     EnableLoginCaptcha = true,
     EnableMessage = true,
     ShowHelp = false,

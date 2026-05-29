@@ -99,6 +99,11 @@
     {
         await LoadChangelogAsync();
         await base.OnInitializedAsync();
+
+        if (nav.Uri.ToPath().EndsWith("/Admin/"))
+        {
+            nav.NavigateTo("/Admin");
+        }
     }
 
     private async Task LoadChangelogAsync()
