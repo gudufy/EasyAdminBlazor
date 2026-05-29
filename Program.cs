@@ -15,8 +15,8 @@ builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
     EnableLoginCaptcha = true,
     EnableMessage = true,
     ShowHelp = false,
-    AesKey = "EasyAdminBlazorKey!",
-    AdminRouteSecret = "P0oVE6Di",   // 访问后台需带安全码： /Admin/P0oVE6Di
+    AesKey = "AesKeyPlaceholder",    // AES加密密钥，长度32个字符
+    AdminRouteSecret = "P0oVE6Di",   // 访问后台需带安全码，建议4-8个字符，如：P0oVE6Di，后台访问地址示例：/Admin/P0oVE6Di
     Assemblies = [typeof(Program).Assembly],
     FreeSqlBuilder = a => a
         .UseConnectionString(DataType.Sqlite, configuration["ConnectionStrings:default"])
