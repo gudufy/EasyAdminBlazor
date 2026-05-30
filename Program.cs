@@ -5,6 +5,7 @@ using FreeSql;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Options;
+using System.Collections.Generic;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -128,11 +129,8 @@ if (!fsql.Select<Classify>().Any() &&
 
     fsql.Insert(new[]
     {
+        new Classify { Id = 510337460719685, ClassifyName = "EasyAdminBlazor", CreatedUserId = adminUser.Id, CreatedUserName = adminUser.Username },
         new Classify { Id = 510337284071493, ClassifyName = "FreeSql", CreatedUserId = adminUser.Id, CreatedUserName = adminUser.Username },
-        new Classify { Id = 510337332621381, ClassifyName = "FreeRedis", CreatedUserId = adminUser.Id, CreatedUserName = adminUser.Username },
-        new Classify { Id = 510337373491269, ClassifyName = "FreeScheduler", CreatedUserId = adminUser.Id, CreatedUserName = adminUser.Username },
-        new Classify { Id = 510337418735685, ClassifyName = "CSRedis", CreatedUserId = adminUser.Id, CreatedUserName = adminUser.Username },
-        new Classify { Id = 510337460719685, ClassifyName = "AdminBlazor", CreatedUserId = adminUser.Id, CreatedUserName = adminUser.Username },
     }).ExecuteAffrows();
 
     // 重新输入正确的中文内容
@@ -141,36 +139,9 @@ if (!fsql.Select<Classify>().Any() &&
     new Article {
         Id = 510359705468997,
         ClassifyId = 510337460719685,
-        Title = "FreeSql 率先支持 AOT 编译的 ORM?",
+        Title = "EasyAdminBlazor让开发变得更简单",
         Excerpt = "...",
-        Content = @"FreeSql
-一款功能强大的对象关系映射（O/RM），支持 .NET Core 2.1+、.NET Framework 4.0+、Xamarin。率先支持 AOT 编译的 ORM?
-
-详细文档 ?? 视频教程 ??
-
-核心特性：
-?? 以开发者为中心的设计理念，简单易用，功能强大
-
-多场景实现
-?? 支持 CodeFirst / DbFirst / DbContext / Repository / UnitOfWork / AOP / 支持 .NETCore 2.1+, .NETFramework 4.0+, AOT, Xamarin
-
-多数据库支持
-?? MySql、SqlServer、PostgreSQL、Oracle、Sqlite、Firebird、达梦、人大金仓、翰高、通用、华为云、浪潮、ClickHouse、QuestDB、Access 等数据库
-
-丰富的表达式树
-? 支持 丰富的表达式树函数以及自定义扩展
-
-DbFirst
-?? 支持 DbFirst 模式，支持从数据库导入实体类，也可使用实体类生成数据库实体类；
-
-类型映射
-? 支持 特殊类型映射，比如 Pgsql 数组类型等；
-
-导航属性
-?? 支持 导航属性一对多、多对多贪婪加载，以及延时加载；
-
-读写分离
-?? 支持 读写分离、分表分库、分布式事务等",
+        Content = @"EasyAdminBlazor基于 .NET 10 + Blazor 技术栈的企业级后台管理框架，由 BootstrapBlazor 组件库驱动 UI，FreeSql 提供数据访问能力。功能全面、开箱即用、扩展灵活，完美兼容 PC 端与移动端小屏设备，是个人开发者接私活、外包项目的利器。",
         IsAudit = true,
         CreatedUserId = adminUser.Id,
         CreatedUserName = adminUser.Username
