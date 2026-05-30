@@ -1,7 +1,7 @@
 @page "/Blog/Comment"
 <AdminTable TItem="Comment" TKey="long" OnBeforeQuery="OnBeforeQuery" EditDialogSize="Size.Large" ShowImportButton ShowExportButton ShowExtendButtons IsPagination ShowSearch IsMultipleSelect>
     <TableColumns>
-        <TableColumn @bind-Field="context.ArticleId"  Text="关联随笔" Filterable="true">
+        <TableColumn @bind-Field="context.ArticleId" Filterable="true">
             <Template Context="v">@v.Row.Article?.Title</Template>
             <FilterTemplate>
                 <FilterProvider>
@@ -18,10 +18,10 @@
                 </div>
             </EditTemplate>
         </TableColumn>
-        <TableColumn @bind-Field="context.Text"  Text="内容" Filterable="true" Searchable="true" />
-        <TableColumn @bind-Field="context.LikesQuantity"  Text="点赞量" Filterable="true" />
-        <TableColumn @bind-Field="context.IsAudit"  Text="已审核" Filterable="true" />
-        <TableColumn @bind-Field="context.CreatedTime"  Text="创建时间" Filterable="true" />
+        <TableColumn @bind-Field="context.Text" Filterable="true" Searchable="true" />
+        <TableColumn @bind-Field="context.LikesQuantity" Filterable="true" />
+        <TableColumn @bind-Field="context.IsAudit" Filterable="true" />
+        <TableColumn @bind-Field="context.CreatedTime" Filterable="true" />
     </TableColumns>
 </AdminTable>
 

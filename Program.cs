@@ -4,6 +4,7 @@ using EasyAdminBlazorDemo.Components;
 using FreeSql;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.Options;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,7 @@ builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
 {
     CopyRight = "Copyright © 2025-2026 EasyAdminBlazor. All rights reserved.",    // 版权信息，显示在登录页和后台页脚
     EnableLoginCaptcha = true,
+    EnableLocalization = true,
     EnableMessage = true,
     ShowHelp = false,
     AesKey = "AesKeyPlaceholder",    // AES加密密钥，长度32个字符
@@ -63,11 +65,11 @@ builder.Services.Configure<HubOptions>(option => {
 var app = builder.Build();
 
 // 如果EnableLocalization=true，请取消注释以下
-//var option = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
-//if (option != null)
-//{
-//    app.UseRequestLocalization(option.Value);
-//}
+var option = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
+if (option != null)
+{
+    app.UseRequestLocalization(option.Value);
+}
 
 app.UseForwardedHeaders(new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.All });
 
@@ -102,9 +104,9 @@ if (!fsql.Select<Classify>().Any() &&
 
     List<SysMenu> getCudButtons(params SysMenu[] btns) => new[]
     {
-        new SysMenu { Label = "添加", Path = "add", Sort = 10011, Type = SysMenuType.按钮, },
-        new SysMenu { Label = "编辑", Path = "edit", Sort = 10012, Type = SysMenuType.按钮, },
-        new SysMenu { Label = "删除", Path = "remove", Sort = 10013, Type = SysMenuType.按钮, }
+        new SysMenu { Label = "添加", Path = "add", Sort = 10011, Type = SysMenuType.Button, },
+        new SysMenu { Label = "编辑", Path = "edit", Sort = 10012, Type = SysMenuType.Button, },
+        new SysMenu { Label = "删除", Path = "remove", Sort = 10013, Type = SysMenuType.Button, }
     }.Concat(btns ?? new SysMenu[0]).ToList();
     var repo = fsql.GetAggregateRootRepository<SysMenu>();
     repo.Insert(new[]
@@ -114,12 +116,12 @@ if (!fsql.Select<Classify>().Any() &&
             Label = "演示示例",
             Path = "",
             Sort = 998,
-            Type = SysMenuType.菜单,
+            Type = SysMenuType.Menu,
             Childs = new List<SysMenu>
             {
-                new SysMenu { Label = "内容管理", Path = "Blog/Article", Sort = 10001, Type = SysMenuType.菜单, Childs = getCudButtons() },
-                new SysMenu { Label = "评论", Path = "Blog/Comment", Sort = 10002, Type = SysMenuType.菜单, Childs = getCudButtons() },
-                new SysMenu { Label = "文章专题", Path = "Blog/Classify", Sort = 10003, Type = SysMenuType.菜单, Childs = getCudButtons() },
+                new SysMenu { Label = "内容管理", Path = "Blog/Article", Sort = 10001, Type = SysMenuType.Menu, Childs = getCudButtons() },
+                new SysMenu { Label = "评论", Path = "Blog/Comment", Sort = 10002, Type = SysMenuType.Menu, Childs = getCudButtons() },
+                new SysMenu { Label = "文章专题", Path = "Blog/Classify", Sort = 10003, Type = SysMenuType.Menu, Childs = getCudButtons() },
             }
         },
     });

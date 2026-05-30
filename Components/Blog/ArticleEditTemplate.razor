@@ -1,5 +1,5 @@
 ﻿<Tab IsCard>
-    <TabItem Text="随笔">
+    <TabItem Text="@CommonLocalizer["随笔"]">
         <div class="row form-inline g-3">
             <div class="col-12 col-sm-6 col-md-6">
                 <AdminSelectEntity TItem="Classify" TKey="long?" @bind-Value="Model.ClassifyId" GetText="e => e.ClassifyName" ShowSearch />
@@ -23,14 +23,14 @@
                 <AdminFileInput @bind-Value="Model.Thumbnail" />
             </div>
             <div class="col-6">
-                <DateTimePicker @bind-Value="Model.PublishTime" DisplayText="发布时间" IsEditable />
+                <DateTimePicker @bind-Value="Model.PublishTime" IsEditable />
             </div>
             <div class="col-12">
                 <AdminEditor @bind-Value="Model.Content" />
             </div>
         </div>
     </TabItem>
-    <TabItem Text="设置">
+    <TabItem Text="@CommonLocalizer["设置"]">
         <div class="row form-inline g-3">
             <div class="col-12 col-sm-6 col-md-6">
                 <BootstrapInput @bind-Value="Model.ViewHits" type="number" />
