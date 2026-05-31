@@ -1,5 +1,10 @@
 # EasyAdminBlazor
 
+<p align="center">
+    <a href="README_en-US.md">English</a> |   
+    <span>中文</span>
+</p>
+
 **EasyAdminBlazor** 是一个基于 **.NET 10 + Blazor** 技术栈的企业级后台管理框架，由 **BootstrapBlazor** 组件库驱动 UI，**FreeSql** 提供数据访问能力。功能全面、开箱即用、扩展灵活，是个人开发者接私活、外包项目的利器。
 
 🌐 **官方网站**：[https://easyadmim.wang-zhan.com.cn](https://easyadmim.wang-zhan.com.cn)
@@ -19,7 +24,7 @@
 | 菜单管理 | 无限级菜单树、按钮级权限、可视化配置            |
 | 组织架构 | 树形部门管理、数据权限隔离                      |
 | 配置管理 | 系统参数动态配置，支持数据库存储                |
-| 字典管理 | 通用字典表，支持下拉/多选/级联                  |
+| 字典管理 | 通用字典表，支持下拉/多选                       |
 | 日志管理 | 操作日志、登录日志、错误日志，自动记录          |
 | 文件管理 | 本地文件上传/下载、图片压缩/WebP 转换、分组管理 |
 
