@@ -356,32 +356,32 @@ Default admin account: `admin`, password: `123yyq`. Tenant default password is a
 
 | Module                             | Documentation                                    |
 | ---------------------------------- | ------------------------------------------------ |
-| Project Introduction               | [English](doc/项目介绍_en-US.md)                 |
-| Quick Start                        | [English](doc/快速上手_en-US.md)                 |
-| Starting a New Module              | [English](doc/开始一个新模块_en-US.md)           |
-| Menu Management                    | [English](doc/菜单管理_en-US.md)                 |
-| Role Management                    | [English](doc/角色管理_en-US.md)                 |
-| User Management                    | [English](doc/用户管理_en-US.md)                 |
-| Configuration Management           | [English](doc/参数配置_en-US.md)                 |
-| Data Dictionary                    | [English](doc/数据字典_en-US.md)                 |
-| Operation Log                      | [English](doc/操作日志_en-US.md)                 |
-| Login Log                          | [English](doc/登录日志_en-US.md)                 |
-| Error Log                          | [English](doc/错误日志_en-US.md)                 |
-| File Management                    | [English](doc/文件管理_en-US.md)                 |
-| Localization                       | [English](doc/多语言_en-US.md)                   |
-| Multi-Tenant                       | [English](doc/多租户_en-US.md)                   |
-| Data Permission                    | [English](doc/数据权限_en-US.md)                 |
-| Online Chat                        | [English](doc/在线聊天_en-US.md)                 |
-| Organization Management            | [English](doc/组织架构_en-US.md)                 |
-| Changelog                          | [English](doc/更新日志_en-US.md)                 |
-| AdminTable Component               | [English](doc/AdminTable_en-US.md)               |
-| AdminCheckboxListGeneric Component | [English](doc/AdminCheckboxListGeneric_en-US.md) |
-| AdminDictMultiSelect Component     | [English](doc/AdminDictMultiSelect_en-US.md)     |
-| AdminDictSelect Component          | [English](doc/AdminDictSelect_en-US.md)          |
-| AdminEditor Component              | [English](doc/AdminEditor_en-US.md)              |
-| AdminFileInput Component           | [English](doc/AdminFileInput_en-US.md)           |
-| AdminMultiSelect Component         | [English](doc/AdminMultiSelect_en-US.md)         |
-| AdminSelectEntity Component        | [English](doc/AdminSelectEntity_en-US.md)        |
-| AdminSelectEntityFilter Component  | [English](doc/AdminSelectEntityFilter_en-US.md)  |
-| AdminSelectTable Component         | [English](doc/AdminSelectTable_en-US.md)         |
-| AdminTree Component                | [English](doc/AdminTree_en-US.md)                |
+| Project Introduction               | [English](https://easyadmim.wang-zhan.com.cn/doc/项目介绍)                 |
+| Quick Start                        | [English](https://easyadmim.wang-zhan.com.cn/doc/快速上手)                 |
+| Starting a New Module              | [English](https://easyadmim.wang-zhan.com.cn/doc/开始一个新模块)           |
+| Menu Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/菜单管理)                 |
+| Role Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/角色管理)                 |
+| User Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/用户管理)                 |
+| Configuration Management           | [English](https://easyadmim.wang-zhan.com.cn/doc/参数配置)                 |
+| Data Dictionary                    | [English](https://easyadmim.wang-zhan.com.cn/doc/数据字典)                 |
+| Operation Log                      | [English](https://easyadmim.wang-zhan.com.cn/doc/操作日志)                 |
+| Login Log                          | [English](https://easyadmim.wang-zhan.com.cn/doc/登录日志)                 |
+| Error Log                          | [English](https://easyadmim.wang-zhan.com.cn/doc/错误日志)                 |
+| File Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/文件管理)                 |
+| Localization                       | [English](https://easyadmim.wang-zhan.com.cn/doc/多语言)                   |
+| Multi-Tenant                       | [English](https://easyadmim.wang-zhan.com.cn/doc/多租户)                   |
+| Data Permission                    | [English](https://easyadmim.wang-zhan.com.cn/doc/数据权限)                 |
+| Online Chat                        | [English](https://easyadmim.wang-zhan.com.cn/doc/在线聊天)                 |
+| Organization Management            | [English](https://easyadmim.wang-zhan.com.cn/doc/组织架构)                 |
+| Changelog                          | [English](https://easyadmim.wang-zhan.com.cn/doc/更新日志)                 |
+| AdminTable Component               | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminTable)               |
+| AdminCheckboxListGeneric Component | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminCheckboxListGeneric) |
+| AdminDictMultiSelect Component     | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminDictMultiSelect)     |
+| AdminDictSelect Component          | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminDictSelect)          |
+| AdminEditor Component              | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminEditor)              |
+| AdminFileInput Component           | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminFileInput)           |
+| AdminMultiSelect Component         | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminMultiSelect)         |
+| AdminSelectEntity Component        | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminSelectEntity)        |
+| AdminSelectEntityFilter Component  | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminSelectEntityFilter)  |
+| AdminSelectTable Component         | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminSelectTable)         |
+| AdminTree Component                | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminTree)                |
