@@ -93,6 +93,7 @@ app.UseSession();
 
 //app.UseChat();
 app.UseEasyAdminBlazor();
+app.MapControllers();
 
 #region 初始化演示数据
 // 初始化演示数据需使用主库 ORM，IFreeSql 已注册为 Scoped，通过 MainOrmHandle 获取

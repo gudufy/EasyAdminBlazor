@@ -18,8 +18,8 @@
 
   <ItemGroup>
     <PackageReference Include="EasyAdminBlazor" Version="2.2.14" />
-    <PackageReference Include="FreeSql.Provider.Sqlite" Version="3.5.309" />
-    <PackageReference Include="EasyAdminBlazor.Captcha" Version="2.2.0" />
+    <PackageReference Include="FreeSql.Provider.Sqlite" Version="3.5.311" />
+    <PackageReference Include="EasyAdminBlazor.Captcha" Version="2.2.5" />
     <!--<PackageReference Include="EasyAdminBlazor.Chat" Version="2.2.0" />
     <PackageReference Include="EasyAdminBlazor.FusionCache" Version="2.2.0" />
     <PackageReference Include="EasyAdminBlazor.HtmlEditor" Version="2.2.0" />
