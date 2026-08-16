@@ -1,8 +1,8 @@
-﻿using EasyAdminBlazor;
+using EasyAdminBlazor;
 using FreeSql.DataAnnotations;
 using System.ComponentModel;
 
-namespace EasyAdminBlazorDemo
+namespace EasyAdminBlazorDemo.Blog
 {
 
     /// <summary>

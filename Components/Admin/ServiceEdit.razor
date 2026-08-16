@@ -1,0 +1,35 @@
+@using ServiceEntity = EasyAdminBlazorDemo.Services.Service
+
+<div class="row form-inline g-3">
+    <div class="col-12 col-sm-6 col-md-6">
+        <label class="form-label">服务名称</label>
+        <input @bind="item.Name" type="text" class="form-control" maxlength="100" />
+    </div>
+    <div class="col-12 col-sm-6 col-md-6">
+        <label class="form-label">图标（FontAwesome 类名）</label>
+        <input @bind="item.Icon" type="text" class="form-control" maxlength="100" placeholder="fa-solid fa-gears" />
+    </div>
+    <div class="col-12 col-sm-6 col-md-6">
+        <label class="form-label">排序</label>
+        <input @bind="item.Sort" type="number" class="form-control" />
+    </div>
+    <div class="col-12 col-sm-6 col-md-6">
+        <Checkbox @bind-Value="item.IsEnable" DisplayText="启用" />
+    </div>
+    <div class="col-12 col-sm-6 col-md-6">
+        <AdminFileInput @bind-Value="item.Image" DisplayText="服务图片" />
+    </div>
+    <div class="col-12">
+        <label class="form-label">摘要</label>
+        <Textarea @bind-Value="item.Excerpt" maxlength="500"></Textarea>
+    </div>
+    <div class="col-12">
+        <AdminEditor @bind-Value="item.Content" DisplayText="服务详情" />
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    [NotNull]
+    public ServiceEntity? item { get; set; }
+}

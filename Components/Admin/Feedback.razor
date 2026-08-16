@@ -1,0 +1,20 @@
+@page "/Admin/Feedback"
+@using FeedbackEntity = EasyAdminBlazorDemo.Feedbacks.Feedback
+
+<AdminTable TItem="FeedbackEntity" TKey="long" OnBeforeQuery="OnBeforeQuery" EditDialogSize="Size.Large" ShowSearch ShowAdvancedSearch="false" ShowExportButton ShowExtendButtons IsPagination IsMultipleSelect>
+    <TableColumns>
+        <TableColumn @bind-Field="context.Name" Filterable="true" Searchable="true" />
+        <TableColumn @bind-Field="context.Phone" Filterable="true" Searchable="true" />
+        <TableColumn @bind-Field="context.Email" Filterable="true" />
+        <TableColumn @bind-Field="context.Subject" Filterable="true" Searchable="true" />
+        <TableColumn @bind-Field="context.Content" Filterable="true" />
+        <TableColumn @bind-Field="context.IsRead" Filterable="true" />
+        <TableColumn @bind-Field="context.CreatedTime" Filterable="true" />
+    </TableColumns>
+</AdminTable>
+
+@code {
+    private void OnBeforeQuery(AdminQueryEventArgs<FeedbackEntity> e)
+    {
+    }
+}

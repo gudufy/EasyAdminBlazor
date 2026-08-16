@@ -1,10 +1,10 @@
-﻿using EasyAdminBlazor;
+using EasyAdminBlazor;
 using FreeSql.DataAnnotations;
 using Newtonsoft.Json;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace EasyAdminBlazorDemo
+namespace EasyAdminBlazorDemo.Blog
 {
     /// <summary>
     /// 随笔

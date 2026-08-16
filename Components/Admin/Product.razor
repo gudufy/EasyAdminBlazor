@@ -1,0 +1,30 @@
+@page "/Admin/Product"
+@* 页面组件与实体同名时，用别名避免组件类名遮蔽实体类型（CS0311/CS1061） *@
+@using ProductEntity = EasyAdminBlazorDemo.Products.Product
+
+<AdminTable TItem="ProductEntity" TKey="long" OnBeforeQuery="OnBeforeQuery" EditDialogSize="Size.ExtraLarge" EnableSaveWithoutClose EnableDraft ShowImportButton ShowExportButton ShowExtendButtons IsPagination ShowSearch ShowAdvancedSearch IsMultipleSelect>
+    <TableColumns>
+        <TableColumn @bind-Field="context.Title" Filterable="true" Searchable="true" />
+        <TableColumn @bind-Field="context.Price" Filterable="true" />
+        <TableColumn @bind-Field="context.Stock" Filterable="true" />
+        <TableColumn @bind-Field="context.Image" Filterable="true">
+            <Template Context="v">
+                @if (!string.IsNullOrEmpty(v.Row.Image))
+                {
+                    <img src="@v.Row.Image" height="36" alt="产品图" />
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="context.IsOnSale" Filterable="true" />
+        <TableColumn @bind-Field="context.CreatedTime" Filterable="true" />
+    </TableColumns>
+    <EditTemplate>
+        <ProductEdit item="context" />
+    </EditTemplate>
+</AdminTable>
+
+@code {
+    private void OnBeforeQuery(AdminQueryEventArgs<ProductEntity> e)
+    {
+    }
+}

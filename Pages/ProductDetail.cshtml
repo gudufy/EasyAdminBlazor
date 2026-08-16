@@ -1,0 +1,44 @@
+@* 前台产品详情页（corporate 模板，Tailwind CSS）。 ADAPT: 路由、实体字段、SEO 文案。 *@
+@page "/Product/{id:long}"
+@model EasyAdminBlazorDemo.Pages.ProductDetailModel
+@{
+    Layout = "_LayoutPublic";
+    ViewData["PageTitle"] = Model.Product?.Title ?? "产品详情";
+    ViewData["PageKeywords"] = Model.Product?.Title;
+    ViewData["PageDescription"] = Model.Product?.Excerpt;
+}
+@if (Model.Product == null)
+{
+    <p class="py-24 text-center text-slate-400">产品不存在或已下架</p>
+}
+else
+{
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <nav class="mb-8 text-sm text-slate-400">
+            <ol class="flex flex-wrap items-center gap-2">
+                <li><a class="transition-colors hover:text-indigo-600" href="/">首页</a></li>
+                <li>/</li>
+                <li><a class="transition-colors hover:text-indigo-600" asp-page="/Products">产品列表</a></li>
+                <li>/</li>
+                <li class="max-w-[16rem] truncate text-slate-600">@Model.Product.Title</li>
+            </ol>
+        </nav>
+        <div class="grid gap-10 lg:grid-cols-5">
+            <div class="lg:col-span-2">
+                @if (!string.IsNullOrEmpty(Model.Product.Image))
+                {
+                    <img src="@Model.Product.Image" class="w-full rounded-2xl shadow-lg" alt="@Model.Product.Title" />
+                }
+            </div>
+            <div class="lg:col-span-3">
+                <h1 class="mb-3 text-3xl font-bold text-slate-900">@Model.Product.Title</h1>
+                <p class="mb-6 text-2xl font-bold text-indigo-600">¥@Model.Product.Price.ToString("0.00")</p>
+                <p class="mb-8 leading-relaxed text-slate-500">@Model.Product.Excerpt</p>
+                <div class="rich-content border-t border-slate-200 pt-6">
+                    @Html.Raw(Model.Product.Content)
+                </div>
+                <a class="mt-8 inline-block rounded-full border border-slate-300 px-8 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" asp-page="/Products">← 返回列表</a>
+            </div>
+        </div>
+    </div>
+}

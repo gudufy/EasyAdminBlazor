@@ -1,0 +1,29 @@
+@page "/Admin/Service"
+@using ServiceEntity = EasyAdminBlazorDemo.Services.Service
+
+<AdminTable TItem="ServiceEntity" TKey="long" OnBeforeQuery="OnBeforeQuery" EditDialogSize="Size.ExtraLarge" EnableSaveWithoutClose EnableDraft ShowImportButton ShowExportButton ShowExtendButtons IsPagination ShowSearch ShowAdvancedSearch IsMultipleSelect>
+    <TableColumns>
+        <TableColumn @bind-Field="context.Name" Filterable="true" Searchable="true" />
+        <TableColumn @bind-Field="context.Icon" Filterable="true" />
+        <TableColumn @bind-Field="context.Image" Filterable="true">
+            <Template Context="v">
+                @if (!string.IsNullOrEmpty(v.Row.Image))
+                {
+                    <img src="@v.Row.Image" height="36" alt="服务图" />
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="context.Sort" Filterable="true" />
+        <TableColumn @bind-Field="context.IsEnable" Filterable="true" />
+        <TableColumn @bind-Field="context.CreatedTime" Filterable="true" />
+    </TableColumns>
+    <EditTemplate>
+        <ServiceEdit item="context" />
+    </EditTemplate>
+</AdminTable>
+
+@code {
+    private void OnBeforeQuery(AdminQueryEventArgs<ServiceEntity> e)
+    {
+    }
+}

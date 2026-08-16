@@ -1,101 +1,119 @@
-﻿@page
-@model IndexModel
+@* 企业站首页（corporate 模板，Tailwind CSS）：Hero + 核心服务 + 最新产品 + 最新新闻。
+   ADAPT: 文案、CTA、区块顺序、取数数量。 *@
+@page
+@model EasyAdminBlazorDemo.Pages.IndexModel
 @{
-    ViewData["Title"] = "首页";
+    Layout = "_LayoutPublic";
+    ViewData["PageTitle"] = "首页";
+    ViewData["PageKeywords"] = "企业,首页";
+    ViewData["PageDescription"] = "EasyAdminBlazor 企业网站演示。";
 }
-
-<!-- Hero 区域 -->
-<div class="hero-section fade-up">
-    <div class="container px-4 py-5">
-        <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
-            <div class="col-lg-12 fade-up delay-2">
-                <h1 class="display-4 fw-bold mb-4 text-white">EasyAdminBlazor</h1>
-                <p class="lead text-white-50 mb-4" style="font-size: 1.25rem;">
-                    基于 .NET 10 + Blazor 技术栈的企业级后台管理框架，由 BootstrapBlazor 组件库驱动 UI，FreeSql 提供数据访问能力。功能全面、开箱即用、扩展灵活，完美兼容 PC 端与移动端小屏设备，是个人开发者接私活、外包项目的利器。
-                </p>
-                <div class="d-grid gap-3 d-md-flex justify-content-md-start">
-                    <a href="/Admin/P0oVE6Di" class="btn btn-primary btn-lg px-5 me-md-2">
-                        <i class="bi bi-play-fill"></i> 进入后台
-                    </a>
-                    <a href="https://easyadmim.wang-zhan.com.cn/Pay" target="_blank" class="btn btn-secondary btn-outline-light btn-lg px-5">
-                        <i class="bi bi-book"></i> 付费获取完整源码
-                    </a>
-                </div>
-            </div>
+<section class="bg-gradient-to-b from-indigo-50 via-white to-white">
+    <div class="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
+        <p class="mb-6 inline-block rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1 text-sm font-medium text-indigo-600">企业建站 · 开箱即用</p>
+        <h1 class="mb-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">让每个企业都拥有自己的网站</h1>
+        <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-slate-500">基于 EasyAdminBlazor 快速搭建企业官网，前台展示 + 后台管理开箱即用。</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <a class="rounded-full bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700" href="/Services">了解服务</a>
+            <a class="rounded-full border border-slate-300 bg-white px-8 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" href="/Contact">联系我们</a>
         </div>
     </div>
-</div>
+</section>
 
-<!-- 核心特性区域 -->
-<div class="container features-section">
-    <h2 class="text-center section-title fade-up">✨ 核心特性</h2>
-
-    <!-- 模块化架构表格 -->
-    <div class="feature-table fade-up delay-1">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th colspan="2">🧩 基础模块</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td class="feature-module-name">用户管理</td><td class="feature-module-desc">用户增删改查、状态管理、多端登录检测</td></tr>
-                <tr><td class="feature-module-name">角色管理</td><td class="feature-module-desc">基于角色的权限分配、管理员标识</td></tr>
-                <tr><td class="feature-module-name">菜单管理</td><td class="feature-module-desc">无限级菜单树、按钮级权限、可视化配置</td></tr>
-                <tr><td class="feature-module-name">组织架构</td><td class="feature-module-desc">树形部门管理、数据权限隔离</td></tr>
-                <tr><td class="feature-module-name">配置管理</td><td class="feature-module-desc">系统参数动态配置，支持数据库存储</td></tr>
-                <tr><td class="feature-module-name">字典管理</td><td class="feature-module-desc">通用字典表，支持下拉/多选/级联</td></tr>
-                <tr><td class="feature-module-name">日志管理</td><td class="feature-module-desc">操作日志、登录日志、错误日志，自动记录</td></tr>
-                <tr><td class="feature-module-name">文件管理</td><td class="feature-module-desc">本地文件上传/下载、图片压缩/WebP 转换、分组管理</td></tr>
-            </tbody>
-        </table>
+<section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 text-center">
+            <p class="mb-2 text-sm font-semibold text-indigo-600">SERVICES</p>
+            <h2 class="text-3xl font-bold text-slate-900">核心服务</h2>
+        </div>
+        @if (Model.Services.Any())
+        {
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (var s in Model.Services)
+                {
+                    <a class="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ServiceDetail" asp-route-id="@s.Id">
+                        @if (!string.IsNullOrEmpty(s.Icon))
+                        {
+                            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                                <i class="@s.Icon text-xl"></i>
+                            </div>
+                        }
+                        <h3 class="mb-2 text-lg font-semibold text-slate-900">@s.Name</h3>
+                        <p class="line-clamp-3 text-sm leading-relaxed text-slate-500">@s.Excerpt</p>
+                        <span class="mt-4 inline-block text-sm font-medium text-indigo-600">查看详情 →</span>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="py-10 text-center text-slate-400">暂无服务</p>
+        }
     </div>
+</section>
 
-    <!-- 多租户 -->
-    <div class="feature-table fade-up delay-2">
-        <table class="table">
-            <thead>
-                <tr><th colspan="2">🌐 多租户（SaaS）</th></tr>
-            </thead>
-            <tbody>
-                <tr><td class="feature-module-name">独立数据库</td><td class="feature-module-desc">租户使用独立数据库</td></tr>
-                <tr><td class="feature-module-name">按域名解析</td><td class="feature-module-desc">根据请求的 Host 自动识别当前租户，零配置切换</td></tr>
-                <tr><td class="feature-module-name">菜单权限隔离</td><td class="feature-module-desc">每个租户可独立分配功能菜单</td></tr>
-                <tr><td class="feature-module-name">文件存储隔离</td><td class="feature-module-desc">上传文件按租户 code 分目录存储</td></tr>
-            </tbody>
-        </table>
+<section class="bg-slate-50 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="mb-2 text-sm font-semibold text-indigo-600">PRODUCTS</p>
+                <h2 class="text-3xl font-bold text-slate-900">最新产品</h2>
+            </div>
+            <a class="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" asp-page="/Products">全部产品</a>
+        </div>
+        @if (Model.Products.Any())
+        {
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (var item in Model.Products)
+                {
+                    <a class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ProductDetail" asp-route-id="@item.Id">
+                        @if (!string.IsNullOrEmpty(item.Image))
+                        {
+                            <img src="@item.Image" class="h-52 w-full object-cover" alt="@item.Title" />
+                        }
+                        <div class="flex flex-1 flex-col p-6">
+                            <h3 class="mb-2 text-lg font-semibold text-slate-900">@item.Title</h3>
+                            <p class="flex-1 line-clamp-3 text-sm leading-relaxed text-slate-500">@item.Excerpt</p>
+                            <div class="mt-5 flex items-center justify-between">
+                                <span class="text-xl font-bold text-indigo-600">¥@item.Price.ToString("0.00")</span>
+                                <span class="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors group-hover:bg-indigo-600 group-hover:text-white">查看详情</span>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="py-10 text-center text-slate-400">暂无产品</p>
+        }
     </div>
+</section>
 
-    <!-- 可插拔扩展 -->
-    <div class="section-subtitle fade-up">
-        <h3>🔌 可插拔扩展</h3>
+<section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="mb-2 text-sm font-semibold text-indigo-600">NEWS</p>
+                <h2 class="text-3xl font-bold text-slate-900">最新新闻</h2>
+            </div>
+            <a class="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" asp-page="/News">全部新闻</a>
+        </div>
+        @if (Model.News.Any())
+        {
+            <div class="mx-auto max-w-4xl">
+                @foreach (var n in Model.News)
+                {
+                    <a class="group flex flex-col gap-1 border-b border-slate-200 py-5 transition-colors hover:border-indigo-200 sm:flex-row sm:items-center sm:justify-between" asp-page="/NewsDetail" asp-route-id="@n.Id">
+                        <span class="font-medium text-slate-800 transition-colors group-hover:text-indigo-600">@n.Title</span>
+                        <span class="shrink-0 text-sm text-slate-400">@n.CreatedTime?.ToString("yyyy-MM-dd")</span>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="py-10 text-center text-slate-400">暂无新闻</p>
+        }
     </div>
-    <div class="row extensions-grid fade-up delay-1">
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Mail</div><p class="extension-desc">SMTP 邮件发送</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Captcha</div><p class="extension-desc">表单验证码</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Redis</div><p class="extension-desc">Redis 缓存/消息持久化</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.FusionCache</div><p class="extension-desc">混合缓存加速</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Chat</div><p class="extension-desc">实时聊天插件</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.MultiTenant</div><p class="extension-desc">多租户支持</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.Scheduler</div><p class="extension-desc">后台任务调度</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.HtmlEditor</div><p class="extension-desc">TinyMCE 富文本编辑器</p></div></div>
-        <div class="col-md-4 col-lg-3 mb-3"><div class="extension-card"><div class="extension-name">EasyAdminBlazor.WeChat</div><p class="extension-desc">微信小程序、微信支付集成</p></div></div>
-    </div>
-
-    <!-- 安全特性 -->
-    <div class="section-subtitle fade-up">
-        <h3>🛡️ 安全特性</h3>
-    </div>
-    <div class="security-badges fade-up delay-2">
-        <span class="badge-security">🔐 密码 PBKDF2 加密存储</span>
-        <span class="badge-security">🍪 Cookie 认证 + AES 加密</span>
-        <span class="badge-security">🛡️ CSRF 防护（Antiforgery Token）</span>
-        <span class="badge-security">🔑 管理后台路由加密</span>
-        <span class="badge-security">📋 操作日志审计</span>
-        <span class="badge-security-light">🔒 登录失败次数限制 + 验证码</span>
-    </div>
-</div>
-
-@section Scripts {
-
-}
+</section>

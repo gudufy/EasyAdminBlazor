@@ -1,0 +1,45 @@
+@* 服务列表页（corporate 模板，Tailwind CSS）。 ADAPT: 实体字段、SEO 文案。 *@
+@page "/Services"
+@model EasyAdminBlazorDemo.Pages.ServicesModel
+@{
+    Layout = "_LayoutPublic";
+    ViewData["PageTitle"] = "服务";
+    ViewData["PageKeywords"] = "服务";
+    ViewData["PageDescription"] = "我们提供的服务。";
+}
+<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="mb-14 text-center">
+        <p class="mb-2 text-sm font-semibold text-indigo-600">SERVICES</p>
+        <h1 class="mb-3 text-3xl font-bold text-slate-900 sm:text-4xl">服务</h1>
+        <p class="text-slate-500">覆盖企业数字化全流程，从设计、开发到运维一站式交付</p>
+    </div>
+    @if (Model.Services.Any())
+    {
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (var s in Model.Services)
+            {
+                <a class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ServiceDetail" asp-route-id="@s.Id">
+                    @if (!string.IsNullOrEmpty(s.Image))
+                    {
+                        <img src="@s.Image" class="h-52 w-full object-cover" alt="@s.Name" />
+                    }
+                    else if (!string.IsNullOrEmpty(s.Icon))
+                    {
+                        <div class="flex h-40 items-center justify-center bg-gradient-to-br from-indigo-50 to-white">
+                            <i class="@s.Icon text-4xl text-indigo-600"></i>
+                        </div>
+                    }
+                    <div class="p-6">
+                        <h2 class="mb-2 text-lg font-semibold text-slate-900">@s.Name</h2>
+                        <p class="line-clamp-3 text-sm leading-relaxed text-slate-500">@s.Excerpt</p>
+                        <span class="mt-4 inline-block text-sm font-medium text-indigo-600">查看详情 →</span>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="py-16 text-center text-slate-400">暂无服务</p>
+    }
+</div>

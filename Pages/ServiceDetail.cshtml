@@ -1,0 +1,49 @@
+@* 服务详情页（corporate 模板，Tailwind CSS）。 ADAPT: 路由、实体字段、SEO 文案。 *@
+@page "/Service/{id:long}"
+@model EasyAdminBlazorDemo.Pages.ServiceDetailModel
+@{
+    Layout = "_LayoutPublic";
+    ViewData["PageTitle"] = Model.Service?.Name ?? "服务详情";
+    ViewData["PageKeywords"] = Model.Service?.Name;
+    ViewData["PageDescription"] = Model.Service?.Excerpt;
+}
+@if (Model.Service == null)
+{
+    <p class="py-24 text-center text-slate-400">服务不存在</p>
+}
+else
+{
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <nav class="mb-8 text-sm text-slate-400">
+            <ol class="flex flex-wrap items-center gap-2">
+                <li><a class="transition-colors hover:text-indigo-600" href="/">首页</a></li>
+                <li>/</li>
+                <li><a class="transition-colors hover:text-indigo-600" asp-page="/Services">服务</a></li>
+                <li>/</li>
+                <li class="max-w-[16rem] truncate text-slate-600">@Model.Service.Name</li>
+            </ol>
+        </nav>
+        <div class="grid gap-10 lg:grid-cols-5">
+            <div class="lg:col-span-2">
+                @if (!string.IsNullOrEmpty(Model.Service.Image))
+                {
+                    <img src="@Model.Service.Image" class="w-full rounded-2xl shadow-lg" alt="@Model.Service.Name" />
+                }
+                else if (!string.IsNullOrEmpty(Model.Service.Icon))
+                {
+                    <div class="flex h-64 items-center justify-center rounded-2xl border border-slate-100 bg-gradient-to-br from-indigo-50 to-white">
+                        <i class="@Model.Service.Icon text-6xl text-indigo-600"></i>
+                    </div>
+                }
+            </div>
+            <div class="lg:col-span-3">
+                <h1 class="mb-4 text-3xl font-bold text-slate-900">@Model.Service.Name</h1>
+                <p class="mb-8 text-lg leading-relaxed text-slate-500">@Model.Service.Excerpt</p>
+                <div class="rich-content border-t border-slate-200 pt-6">
+                    @Html.Raw(Model.Service.Content)
+                </div>
+                <a class="mt-8 inline-block rounded-full bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700" asp-page="/Contact">咨询此服务</a>
+            </div>
+        </div>
+    </div>
+}

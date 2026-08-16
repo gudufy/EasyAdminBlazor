@@ -1,4 +1,5 @@
 ﻿@page "/Admin"
+@attribute [TabItemOption(Text = "控制台", Icon = "fas fa-tachometer-alt")]
 @using System.Text.RegularExpressions
 @inject HttpClient Http
 
@@ -104,11 +105,11 @@
     {
         try
         {
-            var url = "https://easyadmim.wang-zhan.com.cn/doc/更新日志?lang=" + admin.Lang;
+            var url = "https://easyadmin.wang-zhan.com.cn/doc/更新日志?lang=" + admin.Lang;
             var html = await Http.GetStringAsync(url);
 
             // 提取 class="md" 的内容
-            var pattern = @"<div\s+class=""container py-4 md"">(.*?)</div>";
+            var pattern = @"<div\s+class=""md"">(.*?)</div>";
             var match = Regex.Match(html, pattern, RegexOptions.Singleline | RegexOptions.IgnoreCase);
 
             if (match.Success)
