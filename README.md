@@ -7,7 +7,7 @@
 
 **EasyAdminBlazor** 是一个基于 **.NET 10 + Blazor** 技术栈的企业级后台管理框架，由 **BootstrapBlazor** 组件库驱动 UI，**FreeSql** 提供数据访问能力。功能全面、开箱即用、扩展灵活，是个人开发者接私活、外包项目的利器。
 
-🌐 **官方网站**：[https://easyadmim.wang-zhan.com.cn](https://easyadmim.wang-zhan.com.cn)
+🌐 **官方网站**：[https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
 
 ---
 

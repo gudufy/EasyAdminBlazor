@@ -7,7 +7,7 @@
 
 **EasyAdminBlazor** is an enterprise-level admin management framework based on the **.NET 10 + Blazor** technology stack, powered by **BootstrapBlazor** component library for UI and **FreeSql** for data access. It is fully-featured, ready to use out of the box, and flexibly extensible, making it an ideal tool for individual developers taking on freelance and outsourced projects.
 
-🌐 **Official Website**: [https://easyadmim.wang-zhan.com.cn](https://easyadmim.wang-zhan.com.cn)
+🌐 **Official Website**: [https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
 
 ---
 
@@ -356,32 +356,32 @@ Default admin account: `admin`, password: `123yyq`. Tenant default password is a
 
 | Module                             | Documentation                                    |
 | ---------------------------------- | ------------------------------------------------ |
-| Project Introduction               | [English](https://easyadmim.wang-zhan.com.cn/doc/项目介绍)                 |
-| Quick Start                        | [English](https://easyadmim.wang-zhan.com.cn/doc/快速上手)                 |
-| Starting a New Module              | [English](https://easyadmim.wang-zhan.com.cn/doc/开始一个新模块)           |
-| Menu Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/菜单管理)                 |
-| Role Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/角色管理)                 |
-| User Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/用户管理)                 |
-| Configuration Management           | [English](https://easyadmim.wang-zhan.com.cn/doc/参数配置)                 |
-| Data Dictionary                    | [English](https://easyadmim.wang-zhan.com.cn/doc/数据字典)                 |
-| Operation Log                      | [English](https://easyadmim.wang-zhan.com.cn/doc/操作日志)                 |
-| Login Log                          | [English](https://easyadmim.wang-zhan.com.cn/doc/登录日志)                 |
-| Error Log                          | [English](https://easyadmim.wang-zhan.com.cn/doc/错误日志)                 |
-| File Management                    | [English](https://easyadmim.wang-zhan.com.cn/doc/文件管理)                 |
-| Localization                       | [English](https://easyadmim.wang-zhan.com.cn/doc/多语言)                   |
-| Multi-Tenant                       | [English](https://easyadmim.wang-zhan.com.cn/doc/多租户)                   |
-| Data Permission                    | [English](https://easyadmim.wang-zhan.com.cn/doc/数据权限)                 |
-| Online Chat                        | [English](https://easyadmim.wang-zhan.com.cn/doc/在线聊天)                 |
-| Organization Management            | [English](https://easyadmim.wang-zhan.com.cn/doc/组织架构)                 |
-| Changelog                          | [English](https://easyadmim.wang-zhan.com.cn/doc/更新日志)                 |
-| AdminTable Component               | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminTable)               |
-| AdminCheckboxListGeneric Component | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminCheckboxListGeneric) |
-| AdminDictMultiSelect Component     | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminDictMultiSelect)     |
-| AdminDictSelect Component          | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminDictSelect)          |
-| AdminEditor Component              | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminEditor)              |
-| AdminFileInput Component           | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminFileInput)           |
-| AdminMultiSelect Component         | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminMultiSelect)         |
-| AdminSelectEntity Component        | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminSelectEntity)        |
-| AdminSelectEntityFilter Component  | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminSelectEntityFilter)  |
-| AdminSelectTable Component         | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminSelectTable)         |
-| AdminTree Component                | [English](https://easyadmim.wang-zhan.com.cn/doc/AdminTree)                |
+| Project Introduction               | [English](https://easyadmin.wang-zhan.com.cn/doc/项目介绍)                 |
+| Quick Start                        | [English](https://easyadmin.wang-zhan.com.cn/doc/快速上手)                 |
+| Starting a New Module              | [English](https://easyadmin.wang-zhan.com.cn/doc/开始一个新模块)           |
+| Menu Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/菜单管理)                 |
+| Role Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/角色管理)                 |
+| User Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/用户管理)                 |
+| Configuration Management           | [English](https://easyadmin.wang-zhan.com.cn/doc/参数配置)                 |
+| Data Dictionary                    | [English](https://easyadmin.wang-zhan.com.cn/doc/数据字典)                 |
+| Operation Log                      | [English](https://easyadmin.wang-zhan.com.cn/doc/操作日志)                 |
+| Login Log                          | [English](https://easyadmin.wang-zhan.com.cn/doc/登录日志)                 |
+| Error Log                          | [English](https://easyadmin.wang-zhan.com.cn/doc/错误日志)                 |
+| File Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/文件管理)                 |
+| Localization                       | [English](https://easyadmin.wang-zhan.com.cn/doc/多语言)                   |
+| Multi-Tenant                       | [English](https://easyadmin.wang-zhan.com.cn/doc/多租户)                   |
+| Data Permission                    | [English](https://easyadmin.wang-zhan.com.cn/doc/数据权限)                 |
+| Online Chat                        | [English](https://easyadmin.wang-zhan.com.cn/doc/在线聊天)                 |
+| Organization Management            | [English](https://easyadmin.wang-zhan.com.cn/doc/组织架构)                 |
+| Changelog                          | [English](https://easyadmin.wang-zhan.com.cn/doc/更新日志)                 |
+| AdminTable Component               | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminTable)               |
+| AdminCheckboxListGeneric Component | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminCheckboxListGeneric) |
+| AdminDictMultiSelect Component     | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminDictMultiSelect)     |
+| AdminDictSelect Component          | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminDictSelect)          |
+| AdminEditor Component              | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminEditor)              |
+| AdminFileInput Component           | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminFileInput)           |
+| AdminMultiSelect Component         | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminMultiSelect)         |
+| AdminSelectEntity Component        | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminSelectEntity)        |
+| AdminSelectEntityFilter Component  | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminSelectEntityFilter)  |
+| AdminSelectTable Component         | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminSelectTable)         |
+| AdminTree Component                | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminTree)                |

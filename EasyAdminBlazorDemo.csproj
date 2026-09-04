@@ -17,17 +17,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="EasyAdminBlazor" Version="2.2.14" />
+    <PackageReference Include="EasyAdminBlazor" Version="2.2.15" />
     <PackageReference Include="FreeSql.Provider.Sqlite" Version="3.5.311" />
-    <PackageReference Include="EasyAdminBlazor.Captcha" Version="2.2.5" />
-    <!--<PackageReference Include="EasyAdminBlazor.Chat" Version="2.2.0" />
-    <PackageReference Include="EasyAdminBlazor.FusionCache" Version="2.2.0" />
-    <PackageReference Include="EasyAdminBlazor.HtmlEditor" Version="2.2.0" />
-    <PackageReference Include="EasyAdminBlazor.Mail" Version="2.2.0" />
-    <PackageReference Include="EasyAdminBlazor.MultiTenant" Version="2.2.0" />
-    <PackageReference Include="EasyAdminBlazor.Redis" Version="2.2.1" />
-    <PackageReference Include="EasyAdminBlazor.Scheduler" Version="2.2.0" />
-    <PackageReference Include="EasyAdminBlazor.WeChat" Version="2.2.0" />-->
+    <PackageReference Include="EasyAdminBlazor.Captcha" Version="2.2.15" />
+    <!--<PackageReference Include="EasyAdminBlazor.Chat" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.FusionCache" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.HtmlEditor" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.Mail" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.MultiTenant" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.Redis" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.Scheduler" Version="2.2.15" />
+    <PackageReference Include="EasyAdminBlazor.WeChat" Version="2.2.15" />-->
   </ItemGroup>
 
   <ItemGroup>
