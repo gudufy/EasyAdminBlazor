@@ -82,7 +82,7 @@ On-demand capabilities via extension projects:
 | UI                      | Blazor Server / BootstrapBlazor                                |
 | ORM                     | FreeSql (supports MySQL, Sqlite, PostgreSQL, SQL Server, etc.) |
 | Real-time Communication | SignalR                                                        |
-| Authentication          | Cookie Authentication + ASP.NET Core Identity                  |
+| Authentication          | Cookie Authentication (custom encrypted cookie)                |
 | Cache                   | IMemoryCache / Redis / FusionCache                             |
 | Task Scheduling         | FreeScheduler                                                  |
 | Image Processing        | SixLabors.ImageSharp                                           |

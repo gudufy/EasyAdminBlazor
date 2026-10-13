@@ -82,7 +82,7 @@
 | UI       | Blazor Server / BootstrapBlazor                          |
 | ORM      | FreeSql（支持 MySQL、Sqlite、PostgreSQL、SQL Server 等） |
 | 实时通信 | SignalR                                                  |
-| 认证     | Cookie Authentication + ASP.NET Core Identity            |
+| 认证     | Cookie Authentication（自定义加密 Cookie）               |
 | 缓存     | IMemoryCache / Redis / FusionCache                       |
 | 任务调度 | FreeScheduler                                            |
 | 图片处理 | SixLabors.ImageSharp                                     |

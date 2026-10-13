@@ -1,10 +1,11 @@
 using EasyAdminBlazor;
+using EasyAdminBlazor.CodeGenerator;
 using EasyAdminBlazorDemo;
 using EasyAdminBlazorDemo.Blog;
+using EasyAdminBlazorDemo.Components;
 using EasyAdminBlazorDemo.Feedbacks;
 using EasyAdminBlazorDemo.Products;
 using EasyAdminBlazorDemo.Services;
-using EasyAdminBlazorDemo.Components;
 using FreeSql;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.SignalR;
@@ -38,7 +39,9 @@ builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
     //.AddEasyAdminBlazorWeChat() // 微信插件
     //.AddEasyAdminBlazorScheduler() // 计划任务扩展
     //.AddEasyAdminBlazorFusionCache()
-    ////.AddEasyAdminBlazorMultiTenant()
+    //.AddEasyAdminBlazorMultiTenant()
+    //AddEasyAdminBlazorPrint()
+    .AddEasyAdminBlazorCodeGenerator()
     .AddEasyAdminBlazorCaptcha(options =>
     {
         options.Chars = "0123456789";
@@ -82,17 +85,12 @@ app.UseStaticFiles();
 
 app.UseAntiforgery();
 
-app.MapRazorComponents<App>()
-    .AddAdditionalAssemblies(typeof(EasyAdminBlazor._Imports).Assembly)
-    .AddInteractiveServerRenderMode();
-
 app.MapRazorPages();
 
 // 使用 Session
 app.UseSession();
 
-//app.UseChat();
-app.UseEasyAdminBlazor();
+app.UseEasyAdminBlazor<App>();
 app.MapControllers();
 
 #region 初始化演示数据
