@@ -2,17 +2,13 @@
    ADAPT: 文案、CTA、区块顺序、取数数量。 *@
 @page
 @model EasyAdminBlazorDemo.Pages.IndexModel
-@{
-    Layout = "_LayoutPublic";
-    ViewData["PageTitle"] = "首页";
-    ViewData["PageKeywords"] = "企业,首页";
-    ViewData["PageDescription"] = "EasyAdminBlazor 企业网站演示。";
-}
 <section class="bg-gradient-to-b from-indigo-50 via-white to-white">
     <div class="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
-        <p class="mb-6 inline-block rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1 text-sm font-medium text-indigo-600">企业建站 · 开箱即用</p>
-        <h1 class="mb-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">让每个企业都拥有自己的网站</h1>
-        <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-slate-500">基于 EasyAdminBlazor 快速搭建企业官网，前台展示 + 后台管理开箱即用。</p>
+        <vc:textblock code="HOME_HERO">
+            <p class="mb-6 inline-block rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1 text-sm font-medium text-indigo-600">企业建站 · 开箱即用</p>
+            <h1 class="mb-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">让每个企业都拥有自己的网站</h1>
+            <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-slate-500">基于 EasyAdminBlazor 快速搭建企业官网，前台展示 + 后台管理开箱即用。</p>
+        </vc:textblock>
         <div class="flex flex-wrap items-center justify-center gap-4">
             <a class="rounded-full bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700" href="/Services">了解服务</a>
             <a class="rounded-full border border-slate-300 bg-white px-8 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" href="/Contact">联系我们</a>
@@ -23,23 +19,25 @@
 <section class="py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-14 text-center">
-            <p class="mb-2 text-sm font-semibold text-indigo-600">SERVICES</p>
-            <h2 class="text-3xl font-bold text-slate-900">核心服务</h2>
+            <vc:textblock code="HOME_SERVICES_HEADER">
+                <p class="mb-2 text-sm font-semibold text-indigo-600">SERVICES</p>
+                <h2 class="text-3xl font-bold text-slate-900">核心服务</h2>
+            </vc:textblock>
         </div>
         @if (Model.Services.Any())
         {
             <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach (var s in Model.Services)
                 {
-                    <a class="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ServiceDetail" asp-route-id="@s.Id">
-                        @if (!string.IsNullOrEmpty(s.Icon))
+                    <a class="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ServiceDetail" asp-route-slug="@s.Slug">
+                        @if (!string.IsNullOrEmpty(s.Get("icon")))
                         {
                             <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                                <i class="@s.Icon text-xl"></i>
+                                <i class="@s.Get("icon") text-xl"></i>
                             </div>
                         }
-                        <h3 class="mb-2 text-lg font-semibold text-slate-900">@s.Name</h3>
-                        <p class="line-clamp-3 text-sm leading-relaxed text-slate-500">@s.Excerpt</p>
+                        <h3 class="mb-2 text-lg font-semibold text-slate-900">@s.Title</h3>
+                        <p class="line-clamp-3 text-sm leading-relaxed text-slate-500">@s.Summary</p>
                         <span class="mt-4 inline-block text-sm font-medium text-indigo-600">查看详情 →</span>
                     </a>
                 }
@@ -56,8 +54,10 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="mb-2 text-sm font-semibold text-indigo-600">PRODUCTS</p>
-                <h2 class="text-3xl font-bold text-slate-900">最新产品</h2>
+                <vc:textblock code="HOME_PRODUCTS_HEADER">
+                    <p class="mb-2 text-sm font-semibold text-indigo-600">PRODUCTS</p>
+                    <h2 class="text-3xl font-bold text-slate-900">最新产品</h2>
+                </vc:textblock>
             </div>
             <a class="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" asp-page="/Products">全部产品</a>
         </div>
@@ -66,16 +66,16 @@
             <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach (var item in Model.Products)
                 {
-                    <a class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ProductDetail" asp-route-id="@item.Id">
+                    <a class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ProductDetail" asp-route-slug="@item.Slug">
                         @if (!string.IsNullOrEmpty(item.Image))
                         {
                             <img src="@item.Image" class="h-52 w-full object-cover" alt="@item.Title" />
                         }
                         <div class="flex flex-1 flex-col p-6">
                             <h3 class="mb-2 text-lg font-semibold text-slate-900">@item.Title</h3>
-                            <p class="flex-1 line-clamp-3 text-sm leading-relaxed text-slate-500">@item.Excerpt</p>
+                            <p class="flex-1 line-clamp-3 text-sm leading-relaxed text-slate-500">@item.Summary</p>
                             <div class="mt-5 flex items-center justify-between">
-                                <span class="text-xl font-bold text-indigo-600">¥@item.Price.ToString("0.00")</span>
+                                <span class="text-xl font-bold text-indigo-600">¥@(decimal.TryParse(item.Get("price"), out var price) ? price.ToString("0.00") : "0.00")</span>
                                 <span class="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors group-hover:bg-indigo-600 group-hover:text-white">查看详情</span>
                             </div>
                         </div>
@@ -94,8 +94,10 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="mb-2 text-sm font-semibold text-indigo-600">NEWS</p>
-                <h2 class="text-3xl font-bold text-slate-900">最新新闻</h2>
+                <vc:textblock code="HOME_NEWS_HEADER">
+                    <p class="mb-2 text-sm font-semibold text-indigo-600">NEWS</p>
+                    <h2 class="text-3xl font-bold text-slate-900">最新新闻</h2>
+                </vc:textblock>
             </div>
             <a class="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" asp-page="/News">全部新闻</a>
         </div>
@@ -104,9 +106,9 @@
             <div class="mx-auto max-w-4xl">
                 @foreach (var n in Model.News)
                 {
-                    <a class="group flex flex-col gap-1 border-b border-slate-200 py-5 transition-colors hover:border-indigo-200 sm:flex-row sm:items-center sm:justify-between" asp-page="/NewsDetail" asp-route-id="@n.Id">
+                    <a class="group flex flex-col gap-1 border-b border-slate-200 py-5 transition-colors hover:border-indigo-200 sm:flex-row sm:items-center sm:justify-between" asp-page="/NewsDetail" asp-route-slug="@n.Slug">
                         <span class="font-medium text-slate-800 transition-colors group-hover:text-indigo-600">@n.Title</span>
-                        <span class="shrink-0 text-sm text-slate-400">@n.CreatedTime?.ToString("yyyy-MM-dd")</span>
+                        <span class="shrink-0 text-sm text-slate-400">@n.PublishTime?.ToString("yyyy-MM-dd")</span>
                     </a>
                 }
             </div>

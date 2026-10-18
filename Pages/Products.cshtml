@@ -2,12 +2,6 @@
    ADAPT: 路由 /<复数>、Model 命名空间、实体字段（卡片图片/标题/摘要/价格）、SEO 文案。 *@
 @page "/Products"
 @model EasyAdminBlazorDemo.Pages.ProductsModel
-@{
-    Layout = "_LayoutPublic";
-    ViewData["PageTitle"] = "产品列表";
-    ViewData["PageKeywords"] = "产品,列表";
-    ViewData["PageDescription"] = "EasyAdminBlazor 演示站点产品列表。";
-}
 <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
     <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -21,16 +15,16 @@
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             @foreach (var item in Model.Products)
             {
-                <a class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ProductDetail" asp-route-id="@item.Id">
+                <a class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" asp-page="/ProductDetail" asp-route-slug="@item.Slug">
                     @if (!string.IsNullOrEmpty(item.Image))
                     {
                         <img src="@item.Image" class="h-52 w-full object-cover" alt="@item.Title" />
                     }
                     <div class="flex flex-1 flex-col p-6">
                         <h2 class="mb-2 text-lg font-semibold text-slate-900">@item.Title</h2>
-                        <p class="flex-1 line-clamp-3 text-sm leading-relaxed text-slate-500">@item.Excerpt</p>
+                        <p class="flex-1 line-clamp-3 text-sm leading-relaxed text-slate-500">@item.Summary</p>
                         <div class="mt-5 flex items-center justify-between">
-                            <span class="text-xl font-bold text-indigo-600">¥@item.Price.ToString("0.00")</span>
+                            <span class="text-xl font-bold text-indigo-600">¥@(decimal.TryParse(item.Get("price"), out var price) ? price.ToString("0.00") : "0.00")</span>
                             <span class="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors group-hover:bg-indigo-600 group-hover:text-white">查看详情</span>
                         </div>
                     </div>

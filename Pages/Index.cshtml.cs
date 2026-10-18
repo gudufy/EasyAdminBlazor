@@ -1,5 +1,6 @@
 // 企业站首页 PageModel（corporate 模板）。
 // ADAPT: 实体类型（产品/服务/新闻）、取数数量、筛选条件。
+using EasyAdminBlazor.Cms;
 using EasyAdminBlazorDemo.Blog;
 using EasyAdminBlazorDemo.Products;
 using EasyAdminBlazorDemo.Services;
@@ -8,33 +9,35 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace EasyAdminBlazorDemo.Pages;
 
-public class IndexModel(
-    IBaseRepository<Product> productRepository,
-    IBaseRepository<Service> serviceRepository,
-    IBaseRepository<Article> articleRepository) : PageModel
+[CmsPage(
+    PageName = "首页",
+    Route = "/",
+    Kind = CmsPageKind.OnlyElement,
+    Sort = 10)]
+public class IndexModel(ICmsContentService cms) : PageModel
 {
-    public List<Service> Services { get; set; } = [];
-    public List<Product> Products { get; set; } = [];
-    public List<Article> News { get; set; } = [];
+    public List<CmsItemView> Services { get; set; } = [];
+    public List<CmsItemView> Products { get; set; } = [];
+    public List<CmsItemView> News { get; set; } = [];
 
     public async Task OnGet()
     {
-        Services = await serviceRepository.Select
-            .Where(x => x.IsEnable)
-            .OrderBy(x => x.Sort).OrderByDescending(x => x.CreatedTime)
-            .Take(3)
-            .ToListAsync();
+        Services = await cms.GetItemsAsync(
+            DemoCmsContentTypes.Services,
+            take: 3,
+            onlyAudit: true,
+            orderBy: "sort desc,createdTime desc");
 
-        Products = await productRepository.Select
-            .Where(x => x.IsOnSale)
-            .OrderByDescending(x => x.CreatedTime)
-            .Take(6)
-            .ToListAsync();
+        Products = await cms.GetItemsAsync(
+            DemoCmsContentTypes.Products,
+            take: 6,
+            onlyAudit: true,
+            orderBy: "createdTime desc");
 
-        News = await articleRepository.Select
-            .Where(x => x.IsAudit)
-            .OrderByDescending(x => x.CreatedTime)
-            .Take(5)
-            .ToListAsync();
+        News = await cms.GetItemsAsync(
+            DemoCmsContentTypes.News,
+            take: 5,
+            onlyAudit: true,
+            orderBy: "createdTime desc");
     }
 }

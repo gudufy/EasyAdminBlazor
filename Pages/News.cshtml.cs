@@ -1,43 +1,51 @@
 // 新闻列表页 PageModel（corporate 模板）：分类筛选 + 分页。 ADAPT: 实体类型、筛选条件、分页大小。
+using EasyAdminBlazor.Cms;
 using EasyAdminBlazorDemo.Blog;
 using FreeSql;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace EasyAdminBlazorDemo.Pages;
 
-public class NewsModel(
-    IBaseRepository<Article> articleRepository,
-    IBaseRepository<Classify> classifyRepository) : PageModel
-{
-    public List<Classify> Classifies { get; set; } = [];
-    public List<Article> News { get; set; } = [];
-    public int PageIndex { get; set; } = 1;
-    public int TotalPages { get; set; } = 1;
-    public long? ClassifyId { get; set; }
-
-    public async Task OnGet(long? classifyId = null, int pageIndex = 1, int pageSize = 10)
+[CmsPage(
+    PageName = "资讯",
+    Kind = CmsPageKind.DataListWithCategory,
+    ContentType = DemoCmsContentTypes.News,
+    Sort = 50,
+    HasSeo = true,
+    Fields = new[]
     {
-        ClassifyId = classifyId;
-        PageIndex = Math.Max(1, pageIndex);
-        Classifies = await classifyRepository.Select
-            .OrderBy(x => x.SortCode)
-            .ToListAsync();
+        "source:来源:text",
+        "recommend:推荐:bool",
+        "isStickie:置顶:bool",
+        "commentable:允许评论:bool"
+    })]
+public class NewsModel(ICmsContentService cms, ICmsCommentService commentsService) : PageModel
+{
+    public List<CmsCategoryView> Categories { get; set; } = [];
+    public List<CmsItemView> News { get; set; } = [];
+    public Dictionary<long, int> CommentCounts { get; set; } = [];
+    public int PageIndex { get; set; } = 1;
+    public long? CategoryId { get; set; }
+    public int PageSize { get; set; } = 10;
+    public int TotalPages { get; set; }
 
-        var select = articleRepository.Select
-            .Where(x => x.IsAudit)
-            .OrderByDescending(x => x.CreatedTime);
+    public async Task OnGet(long? categoryId = null, int pageIndex = 1)
+    {
+        CategoryId = categoryId;
+        Categories = await cms.GetCategoriesAsync(DemoCmsContentTypes.News);
+        var page = await cms.GetItemsPageAsync(
+            DemoCmsContentTypes.News,
+            categoryId,
+            pageIndex: Math.Max(1, pageIndex),
+            pageSize: PageSize,
+            onlyAudit: true,
+            orderBy: "createdTime desc");
 
-        if (classifyId.HasValue)
-        {
-            select = select.Where(x => x.ClassifyId == classifyId);
-        }
-
-        var total = await select.CountAsync();
-        TotalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        News = await select
-            .Include(x => x.Classify)
-            .Skip((PageIndex - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync();
+        News = page.Items;
+        PageIndex = page.PageIndex;
+        TotalPages = page.TotalPages;
+        CommentCounts = await commentsService.CountApprovedByContentIdsAsync(
+            DemoCmsContentTypes.News,
+            News.Select(a => a.Id));
     }
 }

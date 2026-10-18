@@ -1,6 +1,7 @@
 // 联系方式页 PageModel（corporate 模板）：验证码校验 + IBaseRepository 插入 Feedback。
 // ADAPT: 实体类型、留言字段、CaptchaService 注入方式。
 using EasyAdminBlazor;
+using EasyAdminBlazor.Cms;
 using EasyAdminBlazorDemo.Feedbacks;
 using FreeSql;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EasyAdminBlazorDemo.Pages;
 
+[CmsPage(
+    PageName = "联系我们",
+    Kind = CmsPageKind.OnlyElement,
+    Sort = 40)]
 public class ContactModel(IBaseRepository<Feedback> feedbackRepository, CaptchaService captchaService) : PageModel
 {
     [BindProperty]
