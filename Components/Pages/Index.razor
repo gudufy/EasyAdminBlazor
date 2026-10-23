@@ -1,4 +1,4 @@
-@page "/Admin"
+@page "/Admin/"
 @attribute [TabItemOption(Text = "控制台", Icon = "fas fa-tachometer-alt")]
 @using System.Text.RegularExpressions
 @inject HttpClient Http
@@ -6,27 +6,27 @@
 <link href="https://easyadmin.wang-zhan.com.cn/css/doc.css" rel="stylesheet" />
 <div class="row">
     <div class="col-12 col-sm-6 col-md-6">
-        <div class="product-intro" style="margin: 10px auto; padding: 24px; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+        <div class="product-intro" style="margin: 10px auto; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
 
             <!-- 头部 -->
             <div style="text-align: center; margin-bottom: 32px;">
                 <div style="font-size: 48px; margin-bottom: 16px;">🚀</div>
-                <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 8px; color: #1a1a1a;">EasyAdminBlazor</h2>
+                <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 8px;">EasyAdminBlazor</h2>
                 <p style="color: #666; font-size: 14px;">@CommonLocalizer["基于 .NET 10 + Blazor 的企业级后台管理框架"]</p>
             </div>
 
             <!-- 核心数据 -->
             <div style="display: flex; justify-content: space-around; margin-bottom: 32px; padding: 20px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
                 <div style="text-align: center;">
-                    <div style="font-size: 28px; font-weight: 700; color: #0066cc;"><img src="https://img.shields.io/nuget/dt/EasyAdminBlazor?style=flat-square&logo=nuget&label=" style="height: 28px;" /></div>
+                    <div style="font-size: 28px; font-weight: 700;"><img src="https://img.shields.io/nuget/dt/EasyAdminBlazor?style=flat-square&logo=nuget&label=" style="height: 28px;" /></div>
                     <div style="font-size: 12px; color: #999;">@CommonLocalizer["NuGet 下载量"]</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-size: 28px; font-weight: 700; color: #0066cc;">9</div>
+                    <div style="font-size: 28px; font-weight: 700;">15</div>
                     <div style="font-size: 12px; color: #999;">@CommonLocalizer["扩展包"]</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-size: 28px; font-weight: 700; color: #0066cc;">5min</div>
+                    <div style="font-size: 28px; font-weight: 700;">5min</div>
                     <div style="font-size: 12px; color: #999;">@CommonLocalizer["快速上手"]</div>
                 </div>
             </div>
@@ -34,7 +34,7 @@
             <!-- 简介 -->
             <div style="margin-bottom: 24px;">
                 <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">@CommonLocalizer["✨ 这是什么？"]</h3>
-                <p style="line-height: 1.7; color: #333; font-size: 14px;">
+                <p style="line-height: 1.7; font-size: 14px;">
                     @CommonLocalizer["EasyAdminBlazor 是一套开箱即用的后台管理解决方案。你不用写 API、不用搞前后端分离，几十行代码就能出一个完整的 CRUD 页面。"]
                     @CommonLocalizer["内置用户管理、角色权限、菜单配置、操作日志等模块，还支持多租户、实时聊天、定时任务。"]
                 </p>
@@ -44,18 +44,18 @@
             <div style="margin-bottom: 24px;">
                 <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">@CommonLocalizer["🎯 适合谁？"]</h3>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                    <span style="background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["个人开发者"]</span>
-                    <span style="background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["外包接单"]</span>
-                    <span style="background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["小团队"]</span>
-                    <span style="background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["SaaS 创业者"]</span>
-                    <span style="background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer[".NET 学习者"]</span>
+                    <span style="background-color: var(--bs-bg-color2);color: var(--bs-font-color1); padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["个人开发者"]</span>
+                    <span style="background-color: var(--bs-bg-color2);color: var(--bs-font-color1); padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["外包接单"]</span>
+                    <span style="background-color: var(--bs-bg-color2);color: var(--bs-font-color1); padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["小团队"]</span>
+                    <span style="background-color: var(--bs-bg-color2);color: var(--bs-font-color1); padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer["SaaS 创业者"]</span>
+                    <span style="background-color: var(--bs-bg-color2);color: var(--bs-font-color1); padding: 4px 12px; border-radius: 20px; font-size: 13px;">@CommonLocalizer[".NET 学习者"]</span>
                 </div>
             </div>
 
             <!-- 核心功能 -->
             <div style="margin-bottom: 24px;">
                 <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">@CommonLocalizer["🧩 核心功能"]</h3>
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 14px; color: #555;">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 14px;">
                     <div>@CommonLocalizer["✅ 用户管理"]</div>
                     <div>@CommonLocalizer["✅ 角色权限 (RBAC)"]</div>
                     <div>@CommonLocalizer["✅ 菜单配置"]</div>

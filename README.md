@@ -1,80 +1,116 @@
 # EasyAdminBlazor
 
-<p align="center">
-    <a href="README_en-US.md">English</a> |   
-    <span>中文</span>
-</p>
+**EasyAdminBlazor** 是一个基于 **.NET 10 + Blazor** 技术栈的后台管理框架，UI 层由 **BootstrapBlazor** 驱动，数据访问由 **FreeSql** 提供。核心功能与扩展功能解耦，扩展按需引用。
 
-**EasyAdminBlazor** 是一个基于 **.NET 10 + Blazor** 技术栈的企业级后台管理框架，由 **BootstrapBlazor** 组件库驱动 UI，**FreeSql** 提供数据访问能力。功能全面、开箱即用、扩展灵活，是个人开发者接私活、外包项目的利器。
-
-🌐 **官方网站**：[https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
+**官方网站**：[https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
 
 ---
 
-## ✨ 核心特性
+## 核心特性
 
-### 🧩 模块化架构
+### 模块化架构
 
 核心功能与扩展功能解耦，通过 NuGet 扩展按需安装，避免功能臃肿：
 
-| 模块     | 说明                                            |
-| -------- | ----------------------------------------------- |
-| 用户管理 | 用户增删改查、状态管理、多端登录检测            |
-| 角色管理 | 基于角色的权限分配、管理员标识                  |
-| 菜单管理 | 无限级菜单树、按钮级权限、可视化配置            |
-| 组织架构 | 树形部门管理、数据权限隔离                      |
-| 配置管理 | 系统参数动态配置，支持数据库存储                |
-| 字典管理 | 通用字典表，支持下拉/多选                       |
-| 日志管理 | 操作日志、登录日志、错误日志，自动记录          |
-| 文件管理 | 本地文件上传/下载、图片压缩/WebP 转换、分组管理 |
+| 模块           | 说明                                                                                |
+| -------------- | ----------------------------------------------------------------------------------- |
+| 用户管理       | 用户增删改查、状态管理、多端登录检测、批量设置角色/部门/重置密码                    |
+| 角色管理       | 基于角色的权限分配、管理员标识、删除引用保护                                        |
+| 菜单管理       | 无限级菜单树、按钮级权限、可视化配置、菜单收藏、隐藏控制                            |
+| 组织架构       | 树形部门管理、多类型（集团/公司/部门/供应商）、数据权限隔离、负责人绑定、组织结构图 |
+| 配置管理       | 系统参数动态配置，支持数据库存储，第三方服务参数集中管理                            |
+| 字典管理       | 通用字典表，支持下拉/多选，批量导入导出                                             |
+| 日志管理       | 操作日志（字段级变更明细）、登录日志（IP/城市/浏览器/设备）、错误日志（TraceId）    |
+| 文件管理       | 本地文件上传/下载、图片压缩/WebP 转换、分组管理、私有文件受控下载                   |
+| 代码生成器     | 可视化生成 CRUD 页面（仅本地开发环境；扩展 `EasyAdminBlazor.CodeGenerator`）        |
+| 打印模板设计器 | 可视化设计打印模板、与 AdminTable 联动、一键打印（扩展 `EasyAdminBlazor.Print`）    |
+| 消息中心       | 站内信、系统通知                                                                    |
+| 回收站         | 软删除恢复、批量还原、彻底删除（二次确认）                                          |
 
-### 🌐 多租户（SaaS）
+### 应用在线升级（扩展 `EasyAdminBlazor.Upgrade`）
 
-- **独立数据库**：租户使用独立数据库
+管理员在后台点「检查更新 → 立即升级」，系统自动停服务、备份、替换文件、启动并健康检查；失败自动回滚，**用户不需要重新登录**。
+
+- **版本分离**：应用版本来自宿主 `<Version>`，框架版本独立读取，页脚同时显示
+- **逐版本增量**：1.0 → 1.1 → 1.2 依次升完，无需手工跳版本
+- **发布即出包**：Release 发布一次，增量包（约 1~2 MB）自动落在 `updates/v<版本>/`
+- **两种来源**：本地目录（人工拷包）与 HTTPS 发布索引（客户自助升级）
+- **数据零风险**：上传文件、日志、密钥、配置、数据库永不写入/删除
+- **安全校验**：包 SHA256 + 文件哈希 + 基线哈希三重校验，拒绝 ZIP 路径穿越
+- **失败只回滚当前一步**，并保证应用重新拉起
+- **过程可视化**：全屏遮罩显示进度，完成后倒计时自动刷新
+- **部署适配**：支持 `Direct` / `WindowsService` / `Systemd` / `External`；IIS 进程内托管时自动禁用
+- **独立扩展**：不引用则页脚、`/health`、发布钩子都不存在，老项目行为不变
+
+详细说明见 [应用升级](https://easyadmin.wang-zhan.com.cn/doc/应用升级)。
+
+### 多租户（SaaS）
+
+- **独立数据库**：每个租户使用独立数据库，数据物理隔离
 - **按域名解析**：根据请求的 Host 自动识别当前租户，零配置切换
 - **菜单权限隔离**：每个租户可独立分配功能菜单
 - **文件存储隔离**：上传文件按租户 code 分目录存储
+- **缓存与锁隔离**：内存缓存 / Redis 键 / 分布式锁统一带 `tenant:{code}:` 前缀
 
-### 🌍 多语言
+### 多语言
 
-内置本地化支持，可动态切换界面语言，满足国际化需求。
+内置本地化支持，界面语言可随时切换。
 
-### 💬 实时聊天
+### 主题色切换
+
+内置默认蓝、清新绿、典雅紫、活力橙、中国红 5 种主色，切换即时生效并持久化。
+
+### 实时聊天
 
 基于 SignalR 实现站内即时通讯，支持消息实时推送、未读提醒。
 
-### 📋 计划任务
+### 计划任务
 
 集成 FreeScheduler，支持 Cron 表达式和特性标注 `[Scheduler]`，可视化任务管理。
 
-### 🔌 可插拔扩展
+### 轻量审批（扩展）
+
+状态机 + 审批记录表，支持固定 2~3 级串联审批。支持或签、撤回、驳回、转交、轮次与时间线；条件更新保证并发安全，全流程事务化，通知在事务提交后发送。审批人来源支持部门负责人 / 角色 / 指定用户 / 单据字段。
+
+### 可插拔扩展
 
 通过扩展项目按需添加能力：
 
-| 扩展                          | 功能                     |
-| ----------------------------- | ------------------------ |
-| `EasyAdminBlazor.Mail`        | SMTP 邮件发送            |
-| `EasyAdminBlazor.Captcha`     | 表单验证码               |
-| `EasyAdminBlazor.Redis`       | Redis 缓存/消息持久化    |
-| `EasyAdminBlazor.FusionCache` | 混合缓存加速             |
-| `EasyAdminBlazor.Chat`        | 实时聊天插件             |
-| `EasyAdminBlazor.MultiTenant` | 多租户支持               |
-| `EasyAdminBlazor.Scheduler`   | 后台任务调度             |
-| `EasyAdminBlazor.HtmlEditor`  | TinyMCE 富文本编辑器     |
-| `EasyAdminBlazor.WeChat`      | 微信小程序、微信支付集成 |
+| 扩展                          | 功能                                                       |
+| ----------------------------- | ---------------------------------------------------------- |
+| `EasyAdminBlazor.Mail`        | SMTP / SendCloud / 腾讯云 SES 邮件发送，可按调用指定服务商 |
+| `EasyAdminBlazor.Captcha`     | 表单验证码                                                 |
+| `EasyAdminBlazor.Redis`       | Redis 缓存/消息持久化                                      |
+| `EasyAdminBlazor.FusionCache` | 混合缓存加速                                               |
+| `EasyAdminBlazor.Chat`        | 实时聊天插件                                               |
+| `EasyAdminBlazor.MultiTenant` | 多租户支持                                                 |
+| `EasyAdminBlazor.Scheduler`   | 后台任务调度                                               |
+| `EasyAdminBlazor.HtmlEditor`  | TinyMCE 富文本编辑器                                       |
+| `EasyAdminBlazor.WeChat`      | 微信小程序、微信支付集成                                   |
+| `EasyAdminBlazor.Approval`    | 轻量多级审批（状态机）                                     |
+| `EasyAdminBlazor.Upgrade`     | 应用在线升级（逐版本增量、自动回滚）                       |
+| `EasyAdminBlazor.Print`       | 打印模板、报表设计器                                       |
+| `EasyAdminBlazor.CodeGenerator` | 可视化 CRUD 代码生成                                     |
 
-### 🛡️ 安全特性
+自己的功能也能封成这样的扩展包，做法见 [如何自建扩展](https://easyadmin.wang-zhan.com.cn/doc/如何自建扩展)。
 
-- 密码 PBKDF2 加密存储
+### 安全特性
+
+- 密码 PBKDF2 加密存储（带版本与迭代次数）
 - Cookie 认证 + AES 加密
 - CSRF 防护（Antiforgery Token）
 - 管理后台路由加密（AdminRouteSecret）
-- 操作日志审计
-- 登录失败次数限制 + 验证码
+- 操作日志审计，字段级变更明细可追溯
+- 登录失败次数限制 + 验证码防暴力破解
+- 登录票据绑定签发租户与时间，Host 白名单校验防止伪造切租户
+- SSRF 加固：逐跳地址校验、禁止 HTTPS 降级、锁定已校验 IP 防 DNS Rebinding
+- XSS 净化：站内信、审批意见、聊天 Markdown 统一处理
+- 私有文件受控下载接口，校验登录、租户、文件记录与授权
+- 在线升级三重校验：包 SHA256、包内文件哈希、基线哈希
 
 ---
 
-## 🏗️ 技术栈
+## 技术栈
 
 | 层级     | 技术                                                     |
 | -------- | -------------------------------------------------------- |
@@ -85,18 +121,20 @@
 | 认证     | Cookie Authentication（自定义加密 Cookie）               |
 | 缓存     | IMemoryCache / Redis / FusionCache                       |
 | 任务调度 | FreeScheduler                                            |
-| 图片处理 | SixLabors.ImageSharp                                     |
+| 图片处理 | SkiaSharp                                                |
 | ID 生成  | Yitter 雪花算法                                          |
+| Excel    | MiniExcel                                                |
+| 富文本   | TinyMCE                                                  |
 
 ---
 
-## 🚀 快速开始
+## 快速开始
 
 ### 环境要求
 
 - .NET 10 SDK
-- MySQL 8.0+（或其他 FreeSql 支持的数据库）
-- （可选）Redis
+- 数据库：用模板创建的新项目默认使用 SQLite，零配置即可跑起来；生产环境再切换到 MySQL 8.0+、SQL Server、PostgreSQL 等 FreeSql 支持的数据库
+- （可选）Redis（聊天、分布式缓存等扩展功能需要）
 
 ### 全新项目
 
@@ -112,245 +150,11 @@ cd MyProjectName
 dotnet run
 ```
 
-### 现有项目
-
-### 第一步：安装 NuGet 包
-
-```bash
-# 核心包（必须）
-dotnet add package EasyAdminBlazor
-
-# 数据库支持（根据你的数据库选择其中一个）
-dotnet add package FreeSql.Provider.MySqlConnector      # MySQL
-dotnet add package FreeSql.Provider.SqlServer  # SQL Server
-dotnet add package FreeSql.Provider.Sqlite     # SQLite
-dotnet add package FreeSql.Provider.PostgreSQL # PostgreSQL
-```
-
-### 第二步：配置 Program.cs
-
-```bash
-var builder = WebApplication.CreateBuilder(args);
-
-var configuration = builder.Configuration;
-
-builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
-{
-    EnableLoginCaptcha = true,
-    EnableMessage   =true,
-    ShowHelp =true,
-    AesKey= "XME2k7nA9vJy9osiU389469Y",
-    AdminRouteSecret= "i4ByMAX4",
-    Assemblies = [typeof(Program).Assembly],
-    FreeSqlBuilder = a => a
-        .UseConnectionString(DataType.MySql, configuration["ConnectionStrings:default"])
-        .UseMonitorCommand(cmd => System.Console.WriteLine($"[{DateTime.Now.ToString("HH:mm:ss")}] {cmd.CommandText}\r\n"))//监听SQL语句
-        .UseAutoSyncStructure(true)
-})
-    .AddEasyAdminBlazorMail() // 添加smtp邮件扩展
-    .AddEasyAdminBlazorTinyMCEEditor() // 编辑器扩展
-    .AddEasyAdminBlazorRedis(configuration["Redis:ConnectionString"]!)
-    .AddEasyAdminBlazorChat() // 聊天插件（依赖redis，没配置则不启用）
-    .AddEasyAdminBlazorWeChat() // 微信插件
-    .AddEasyAdminBlazorScheduler() // 计划任务扩展
-    .AddEasyAdminBlazorFusionCache()
-    .AddEasyAdminBlazorMultiTenant()
-    .AddEasyAdminBlazorCaptcha(options =>
-    {
-        options.Chars = "0123456789";
-    });  // 验证码
-
-// Add services to the container.
-Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-
-// 注册 Session 服务
-builder.Services.AddSession(options =>
-{
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});
-
-builder.Services.AddAntiforgery(o => o.HeaderName = "XSRF-TOKEN");
-
-builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-
-builder.Services.AddBootstrapBlazorTableExportService();
-
-builder.Services.Configure<HubOptions>(option => {
-    option.MaximumReceiveMessageSize = null;
-});
-
-var app = builder.Build();
-
-// 如果EnableLocalization=true，请取消注释以下
-//var option = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
-//if (option != null)
-//{
-//    app.UseRequestLocalization(option.Value);
-//}
-
-app.UseForwardedHeaders(new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.All });
-
-app.UseStaticFiles();
-
-app.UseAntiforgery();
-
-app.MapRazorComponents<App>()
-    .AddAdditionalAssemblies(typeof(EasyAdminBlazor._Imports).Assembly)
-    .AddInteractiveServerRenderMode();
-
-// 使用 Session
-app.UseSession();
-
-app.UseChat();
-app.UseEasyAdminBlazor();
-
-app.Run();
-```
-
-### 第三步：`appsettings.json` 完整配置示例
-
-```bash
-{
-  "ConnectionStrings": {
-    "Default": "Data Source=127.0.0.1;Port=3306;User ID=root;Password=123456; Initial Catalog=freesql_simple;Charset=utf8mb4; SslMode=none;Min pool size=1"
-  },
-  "Redis": {
-    "ConnectionString": "127.0.0.1:6379,poolsize=10"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  },
-  "AllowedHosts": "*",
-  "FileSettings": {
-    "DirectoryName": "uploads",
-    "IncludeExtension": [ ".jpg", ".jpeg", ".png", ".gif", ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".webp" ],
-    "ExcludeExtension": [ ".exe", ".dll", ".jar", ".php", ".aspx", ".bat", ".cmd", ".vbs", ".js", ".html", ".htm" ],
-    "DateTimeDirectory": "yyyy/MM/dd",
-    "KeepOriginalFile": false, //转换为webp后是否保留原文件
-    "MaxImageWidth": 800,
-    "WebpQuality": 80
-  },
-  "SmtpSettings": {
-    "Server": "smtp.example.com",
-    "Port": 587,
-    "Username": "your_email@example.com",
-    "Password": "your_email_password",
-    "FromEmail": "your_email@example.com",
-    "EnableSsl": true
-  },
-  "Wechat": {
-    "App": {
-      "AppKey": "your_app_key",
-      "AppSecret": "your_app_secret"
-    },
-    "PayV3": {
-      "AppId": "",
-      "MchId": "",
-      "ApiV3Key": "",
-      "CertificatePath": "certs/apiclient_cert.pem",
-      "KeyPath": "certs/apiclient_key.pem",
-      "PubPath": "certs/pub_key.pem",
-      "NotifyUrl": "",
-      "BaseUrl": "https://api.mch.weixin.qq.com"
-    }
-  },
-  "TinyMCE": {
-    "ScriptSrc": "https://cdn.wang-zhan.cn/tinymce_8.3.2/tinymce.min.js"
-  },
-  "BootstrapBlazorOptions": {
-    "ToastDelay": 4000,
-    "MessageDelay": 4000,
-    "SwalDelay": 4000,
-    "EnableErrorLogger": true,
-    "FallbackCulture": "en",
-    "SupportedCultures": [
-      "zh-CN",
-      "en-US"
-    ],
-    "TableSettings": {
-      "CheckboxColumnWidth": 36
-    },
-    "WebClientOptions": {
-      "EnableIpLocator": true
-    },
-    "IgnoreLocalizerMissing": true,
-    "StepSettings": {
-      "Short": "1",
-      "Int": "1",
-      "Long": "1",
-      "Float": "0.1",
-      "Double": "0.01",
-      "Decimal": "0.01"
-    },
-    "DefaultCultureInfo": "zh-CN"
-  }
-}
-```
-
-### 第四步：在根目录的Components文件夹下添加 App.razor 页面
-
-```bash
-<!DOCTYPE html>
-<html lang="en" data-bs-theme='light'>
-
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="keywords" content="admin template,bootstrap,blazor,wasm,webassembly,UI,netcore,web,assembly">
-    <meta name="description" content="基于Bootstrap和Freesql的后台系统，用于研发企业级中后台产品。">
-    <meta name="author" content="gudufy (84383822@qq.com) www.wang-zhan.com.cn">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <base href="/" />
-    <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor.FontAwesome/css/font-awesome.min.css"]" />
-    <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor/css/bootstrap.blazor.bundle.min.css"]" />
-    <link rel="stylesheet" href="@Assets["_content/EasyAdminBlazor/ant.css"]">
-    <link rel="stylesheet" href="@Assets["_content/EasyAdminBlazor/adminblazor.css"]" />
-    <link rel="stylesheet" href="@Assets["EasyAdminBlazor.styles.css"]" />
-    <link rel="stylesheet" href="@Assets["EasyAdminBlazor.Test.styles.css"]" />
-    <title>后台管理系统 - EasyAdminBlazor</title>
-    <ImportMap></ImportMap>
-    <HeadOutlet @rendermode="new InteractiveServerRenderMode(false)" />
-</head>
-
-<body>
-    <Routes @rendermode="new InteractiveServerRenderMode(false)" />
-
-    <ReconnectorOutlet ReconnectInterval="5000" @rendermode="new InteractiveServerRenderMode(false)" />
-
-    <script Src="_content/BootstrapBlazor/js/bootstrap.blazor.bundle.min.js"></script>
-    <script src="_framework/blazor.web.js"></script>
-    <script src="@Assets["_content/EasyAdminBlazor/adminblazor.js"]"></script>
-    <script Src="@Assets["_content/EasyAdminBlazor.HtmlEditor/TinyMCEEditor.razor.js"]"></script>
-</body>
-
-</html>
-```
-
-### 第五步：在根目录的Components文件夹下添加 Routes.razor 页面
-
-```bash
-<Router AppAssembly="@typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(MainLayout).Assembly }">
-    <Found Context="routeData">
-        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
-    </Found>
-</Router>
-```
-
-### 第七步：运行项目
-
-```bash
-dotnet run
-```
-
-默认管理员账号：`admin`，密码：`123yyq`。租户默认密码根据租户编码自动生成（如 `vip123`）。
+运行后打开后台登录页：`http://localhost:端口/admin/i4ByMAX4`（`i4ByMAX4` 是默认的 `AdminRouteSecret` 安全码，端口以控制台启动日志里的监听地址为准）。默认账号 `admin`，密码 `123yyq`。
 
 ---
+
+## 文档与源码
+
+- 文档：<https://easyadmin.wang-zhan.com.cn/doc>
+- 源码：<https://gitee.com/gudufy/EasyAdminBlazor>

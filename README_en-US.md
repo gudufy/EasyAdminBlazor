@@ -1,102 +1,143 @@
 # EasyAdminBlazor
 
 <p align="center">
-    <span>English</span> |   
+    <span>English</span> |
     <a href="README.md">中文</a>
 </p>
 
-**EasyAdminBlazor** is an enterprise-level admin management framework based on the **.NET 10 + Blazor** technology stack, powered by **BootstrapBlazor** component library for UI and **FreeSql** for data access. It is fully-featured, ready to use out of the box, and flexibly extensible, making it an ideal tool for individual developers taking on freelance and outsourced projects.
+**EasyAdminBlazor** is an admin framework built on **.NET 10 + Blazor**, with **BootstrapBlazor** driving the UI and **FreeSql** handling data access. Core features and extensions are decoupled — reference an extension only when you need it.
 
-🌐 **Official Website**: [https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
+**Official Website**: [https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
 
 ---
 
-## ✨ Core Features
+## Core Features
 
-### 🧩 Modular Architecture
+### Modular Architecture
 
-Core functionalities are decoupled from extensions, allowing on-demand installation via NuGet packages to avoid feature bloat:
+Core and extension features are decoupled. Install only the NuGet packages you need — no bloated dependencies:
 
-| Module                   | Description                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------- |
-| User Management          | User CRUD, status management, multi-device login detection                      |
-| Role Management          | Role-based permission assignment, administrator flag                            |
-| Menu Management          | Infinite-level menu tree, button-level permissions, visual configuration        |
-| Organization             | Tree-structured department management, data permission isolation                |
-| Configuration Management | Dynamic system parameter configuration with database storage                    |
-| Dictionary Management    | Universal dictionary tables, supports dropdown/multi-select                     |
-| Log Management           | Operation logs, login logs, error logs, automatically recorded                  |
-| File Management          | Local file upload/download, image compression/WebP conversion, group management |
+| Module          | Description                                                                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| User Management | CRUD, status management, multi-device login detection, batch role/department/password operations                                              |
+| Role Management | Role-based permission assignment, admin flag, deletion reference protection                                                                   |
+| Menu Management | Unlimited-level menu tree, button-level permissions, visual config, favorites, hide control                                                   |
+| Organization    | Tree-structured departments, multi-type (Group/Company/Department/Supplier), data permission isolation, responsible-person binding, org chart |
+| Configuration   | Dynamic system parameters, DB-backed, centralized third-party service config                                                                  |
+| Dictionary      | Generic dictionary tables, dropdown/multi-select, batch import/export                                                                         |
+| Logging         | Operation logs (field-level change details), login logs (IP/city/browser/device), error logs (TraceId)                                        |
+| File Management | Upload/download, image compression/WebP conversion, group management, controlled private file download                                        |
+| Code Generator  | Visual CRUD page generation (local dev only; extension `EasyAdminBlazor.CodeGenerator`)                                                       |
+| Print Template  | Visual template designer, integrates with AdminTable, one-click print (extension `EasyAdminBlazor.Print`)                                     |
+| Message Center  | In-site messages, system notifications                                                                                                        |
+| Recycle Bin     | Soft-delete recovery, batch restore, permanent delete (with confirmation)                                                                     |
 
-### 🌐 Multi-Tenant (SaaS)
+### Online Application Upgrade (Extension `EasyAdminBlazor.Upgrade`)
 
-- **Independent Database**: Each tenant uses its own database
-- **Domain-Based Resolution**: Automatically identifies the current tenant by request Host, zero-configuration switching
-- **Menu Permission Isolation**: Each tenant can independently assign functional menus
-- **File Storage Isolation**: Uploaded files are stored in directories separated by tenant code
+Admins click **Check for updates → Upgrade now** in the admin UI: the system stops the service, backs up, replaces files, starts up and runs health checks. A failed step rolls back automatically, and **users stay signed in**.
 
-### 🌍 Localization
+- **Separated versions**: the app version comes from the host `<Version>`, the framework version is read independently, and both are shown in the footer
+- **Per-version incremental upgrades**: 1.0 → 1.1 → 1.2 in order, no manual version skipping
+- **Publish once, package automatically**: a Release build drops an incremental package (~1–2 MB) into `updates/v<version>/`
+- **Two sources**: local directory (manual copy) and HTTPS release index (customer self-service)
+- **Zero data risk**: uploads, logs, keys, configuration and the database are never written to or deleted
+- **Security checks**: triple verification (package SHA256 + file hashes + baseline hash) and ZIP path-traversal rejection
+- **Failure only rolls back the current step**, then guarantees the app is started again
+- **Progress is visible**: a full-screen overlay shows the progress, and the page refreshes on a countdown when the upgrade finishes
+- **Deployment aware**: `Direct` / `WindowsService` / `Systemd` / `External`; automatically disabled for IIS in-process hosting
+- **Standalone extension**: without the package there is no footer entry, no `/health` and no publish hook, so existing projects behave exactly as before
 
-Built-in localization support, dynamically switchable UI languages to meet internationalization needs.
+See [Application Upgrade](https://easyadmin.wang-zhan.com.cn/doc/应用升级_en-US) for details.
 
-### 💬 Real-Time Chat
+### Multi-Tenancy (SaaS)
 
-In-site instant messaging based on SignalR, supporting real-time message push and unread reminders.
+- **Independent databases**: Each tenant gets its own database with physical data isolation
+- **Host-based resolution**: Automatically identifies the current tenant from the request Host — zero configuration
+- **Menu permission isolation**: Each tenant can be assigned its own set of menus
+- **File storage isolation**: Uploads are stored per tenant code directory
+- **Cache & lock isolation**: Memory cache / Redis keys / distributed locks are all prefixed with `tenant:{code}:`
 
-### 📋 Scheduled Tasks
+### Multi-Language
 
-Integrated with FreeScheduler, supporting Cron expressions and `[Scheduler]` attribute annotation, with visual task management.
+Built-in localization, switchable at runtime.
 
-### 🔌 Pluggable Extensions
+### Theme Color Switching
 
-On-demand capabilities via extension projects:
+5 built-in primary colors (Default Blue, Fresh Green, Elegant Purple, Vibrant Orange, China Red). Switches take effect instantly and persist.
 
-| Extension                     | Feature                                      |
-| ----------------------------- | -------------------------------------------- |
-| `EasyAdminBlazor.Mail`        | SMTP email sending                           |
-| `EasyAdminBlazor.Captcha`     | Form CAPTCHA                                 |
-| `EasyAdminBlazor.Redis`       | Redis caching/message persistence            |
-| `EasyAdminBlazor.FusionCache` | Hybrid cache acceleration                    |
-| `EasyAdminBlazor.Chat`        | Real-time chat plugin                        |
-| `EasyAdminBlazor.MultiTenant` | Multi-tenant support                         |
-| `EasyAdminBlazor.Scheduler`   | Background task scheduling                   |
-| `EasyAdminBlazor.HtmlEditor`  | TinyMCE rich text editor                     |
-| `EasyAdminBlazor.WeChat`      | WeChat Mini Program & WeChat Pay integration |
+### Real-Time Chat
 
-### 🛡️ Security Features
+In-site instant messaging powered by SignalR, with real-time push and unread reminders.
 
-- Password PBKDF2 encrypted storage
+### Scheduled Tasks
+
+Integrated with FreeScheduler. Supports Cron expressions and the `[Scheduler]` attribute, plus a visual task management UI.
+
+### Lightweight Approval (Extension)
+
+State machine + approval record table, supporting fixed 2–3 level sequential approval. Supports or-sign, revoke, reject, transfer, rounds, and timeline. Conditional updates guarantee concurrency safety; the whole flow is transactional, and notifications are sent only after the transaction commits. Approver sources include department leader / role / specified user / form field.
+
+### Pluggable Extensions
+
+Add capabilities on demand via extension packages:
+
+| Extension                     | Feature                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| `EasyAdminBlazor.Mail`        | SMTP / SendCloud / Tencent Cloud SES email, per-call provider selection |
+| `EasyAdminBlazor.Captcha`     | Form CAPTCHA                                                            |
+| `EasyAdminBlazor.Redis`       | Redis cache / message persistence                                       |
+| `EasyAdminBlazor.FusionCache` | Hybrid cache acceleration                                               |
+| `EasyAdminBlazor.Chat`        | Real-time chat plugin                                                   |
+| `EasyAdminBlazor.MultiTenant` | Multi-tenancy support                                                   |
+| `EasyAdminBlazor.Scheduler`   | Background task scheduling                                              |
+| `EasyAdminBlazor.HtmlEditor`  | TinyMCE rich text editor                                                |
+| `EasyAdminBlazor.WeChat`      | WeChat Mini Program, WeChat Pay integration                             |
+| `EasyAdminBlazor.Approval`    | Lightweight multi-level approval (state machine)                        |
+| `EasyAdminBlazor.Print`       | Print templates / report designer                                       |
+| `EasyAdminBlazor.CodeGenerator` | Visual CRUD code generator                                            |
+
+Your own feature can be packaged the same way — see [How to Build Your Own Extension](https://easyadmin.wang-zhan.com.cn/doc/如何自建扩展).
+
+### Security Features
+
+- PBKDF2 password hashing (versioned with iteration count)
 - Cookie authentication + AES encryption
 - CSRF protection (Antiforgery Token)
-- Admin route encryption (AdminRouteSecret)
-- Operation log auditing
-- Login failure limit + CAPTCHA
+- Admin route obfuscation (AdminRouteSecret)
+- Operation log audit with traceable field-level change details
+- Login failure limits + CAPTCHA against brute force
+- Login tickets bound to issuing tenant and timestamp; Host whitelist prevents tenant-switching via forged Host header
+- SSRF hardening: per-hop address validation, no HTTPS downgrade, pinned validated IP against DNS rebinding
+- XSS sanitization: applied to in-site messages, approval comments, and chat Markdown
+- Controlled private file download endpoint with login / tenant / file record / authorization checks
 
 ---
 
-## 🏗️ Technology Stack
+## Tech Stack
 
-| Layer                   | Technology                                                     |
-| ----------------------- | -------------------------------------------------------------- |
-| Framework               | .NET 10                                                        |
-| UI                      | Blazor Server / BootstrapBlazor                                |
-| ORM                     | FreeSql (supports MySQL, Sqlite, PostgreSQL, SQL Server, etc.) |
-| Real-time Communication | SignalR                                                        |
-| Authentication          | Cookie Authentication (custom encrypted cookie)                |
-| Cache                   | IMemoryCache / Redis / FusionCache                             |
-| Task Scheduling         | FreeScheduler                                                  |
-| Image Processing        | SixLabors.ImageSharp                                           |
-| ID Generation           | Yitter Snowflake Algorithm                                     |
+| Layer            | Technology                                            |
+| ---------------- | ----------------------------------------------------- |
+| Framework        | .NET 10                                               |
+| UI               | Blazor Server / BootstrapBlazor                       |
+| ORM              | FreeSql (MySQL, Sqlite, PostgreSQL, SQL Server, etc.) |
+| Real-time        | SignalR                                               |
+| Authentication   | Cookie Authentication + ASP.NET Core Identity         |
+| Cache            | IMemoryCache / Redis / FusionCache                    |
+| Task Scheduling  | FreeScheduler                                         |
+| Image Processing | SkiaSharp                                             |
+| ID Generation    | Yitter Snowflake Algorithm                            |
+| Excel            | MiniExcel                                             |
+| Rich Text        | TinyMCE                                               |
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### Prerequisites
+### Requirements
 
 - .NET 10 SDK
-- MySQL 8.0+ (or other database supported by FreeSql)
-- (Optional) Redis
+- Database: New projects created from the template default to SQLite — zero config to get running. For production, switch to MySQL 8.0+, SQL Server, PostgreSQL, or any other FreeSql-supported database.
+- (Optional) Redis — required for chat, distributed cache, and other extension features.
 
 ### New Project
 
@@ -104,284 +145,19 @@ On-demand capabilities via extension projects:
 # Install the template package
 dotnet new install EasyAdminBlazor.Templates
 
-# Create a project using the template
+# Create a project from the template
 dotnet new easyadmin -n MyProjectName
 
-# Navigate to the project and run
+# Navigate into the project and run
 cd MyProjectName
 dotnet run
 ```
 
-### Existing Project
-
-### Step 1: Install NuGet Packages
-
-```bash
-# Core package (required)
-dotnet add package EasyAdminBlazor
-
-# Database provider (choose based on your database)
-dotnet add package FreeSql.Provider.MySqlConnector      # MySQL
-dotnet add package FreeSql.Provider.SqlServer  # SQL Server
-dotnet add package FreeSql.Provider.Sqlite     # SQLite
-dotnet add package FreeSql.Provider.PostgreSQL # PostgreSQL
-```
-
-### Step 2: Configure Program.cs
-
-```csharp
-var builder = WebApplication.CreateBuilder(args);
-
-var configuration = builder.Configuration;
-
-builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
-{
-    EnableLoginCaptcha = true,
-    EnableMessage   =true,
-    ShowHelp =true,
-    AesKey= "XME2k7nA9vJy9osiU389469Y",
-    AdminRouteSecret= "i4ByMAX4",
-    Assemblies = [typeof(Program).Assembly],
-    FreeSqlBuilder = a => a
-        .UseConnectionString(DataType.MySql, configuration["ConnectionStrings:default"])
-        .UseMonitorCommand(cmd => System.Console.WriteLine($"[{DateTime.Now.ToString("HH:mm:ss")}] {cmd.CommandText}\r\n"))
-        .UseAutoSyncStructure(true)
-})
-    .AddEasyAdminBlazorMail()
-    .AddEasyAdminBlazorTinyMCEEditor()
-    .AddEasyAdminBlazorRedis(configuration["Redis:ConnectionString"]!)
-    .AddEasyAdminBlazorChat()
-    .AddEasyAdminBlazorWeChat()
-    .AddEasyAdminBlazorScheduler()
-    .AddEasyAdminBlazorFusionCache()
-    .AddEasyAdminBlazorMultiTenant()
-    .AddEasyAdminBlazorCaptcha(options =>
-    {
-        options.Chars = "0123456789";
-    });
-
-// Add services to the container.
-Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-
-// Register Session services
-builder.Services.AddSession(options =>
-{
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});
-
-builder.Services.AddAntiforgery(o => o.HeaderName = "XSRF-TOKEN");
-
-builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-
-builder.Services.AddBootstrapBlazorTableExportService();
-
-builder.Services.Configure<HubOptions>(option => {
-    option.MaximumReceiveMessageSize = null;
-});
-
-var app = builder.Build();
-
-// If EnableLocalization=true, uncomment the following:
-//var option = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
-//if (option != null)
-//{
-//    app.UseRequestLocalization(option.Value);
-//}
-
-app.UseForwardedHeaders(new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.All });
-
-app.UseStaticFiles();
-
-app.UseAntiforgery();
-
-app.MapRazorComponents<App>()
-    .AddAdditionalAssemblies(typeof(EasyAdminBlazor._Imports).Assembly)
-    .AddInteractiveServerRenderMode();
-
-// Use Session
-app.UseSession();
-
-app.UseChat();
-app.UseEasyAdminBlazor();
-
-app.Run();
-```
-
-### Step 3: Complete `appsettings.json` Configuration Example
-
-```json
-{
-    "ConnectionStrings": {
-        "Default": "Data Source=127.0.0.1;Port=3306;User ID=root;Password=123456; Initial Catalog=freesql_simple;Charset=utf8mb4; SslMode=none;Min pool size=1"
-    },
-    "Redis": {
-        "ConnectionString": "127.0.0.1:6379,poolsize=10"
-    },
-    "Logging": {
-        "LogLevel": {
-            "Default": "Information",
-            "Microsoft.AspNetCore": "Warning"
-        }
-    },
-    "AllowedHosts": "*",
-    "FileSettings": {
-        "DirectoryName": "uploads",
-        "IncludeExtension": [".jpg", ".jpeg", ".png", ".gif", ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".webp"],
-        "ExcludeExtension": [".exe", ".dll", ".jar", ".php", ".aspx", ".bat", ".cmd", ".vbs", ".js", ".html", ".htm"],
-        "DateTimeDirectory": "yyyy/MM/dd",
-        "KeepOriginalFile": false,
-        "MaxImageWidth": 800,
-        "WebpQuality": 80
-    },
-    "SmtpSettings": {
-        "Server": "smtp.example.com",
-        "Port": 587,
-        "Username": "your_email@example.com",
-        "Password": "your_email_password",
-        "FromEmail": "your_email@example.com",
-        "EnableSsl": true
-    },
-    "Wechat": {
-        "App": {
-            "AppKey": "your_app_key",
-            "AppSecret": "your_app_secret"
-        },
-        "PayV3": {
-            "AppId": "",
-            "MchId": "",
-            "ApiV3Key": "",
-            "CertificatePath": "certs/apiclient_cert.pem",
-            "KeyPath": "certs/apiclient_key.pem",
-            "PubPath": "certs/pub_key.pem",
-            "NotifyUrl": "",
-            "BaseUrl": "https://api.mch.weixin.qq.com"
-        }
-    },
-    "TinyMCE": {
-        "ScriptSrc": "https://cdn.wang-zhan.cn/tinymce_8.3.2/tinymce.min.js"
-    },
-    "BootstrapBlazorOptions": {
-        "ToastDelay": 4000,
-        "MessageDelay": 4000,
-        "SwalDelay": 4000,
-        "EnableErrorLogger": true,
-        "FallbackCulture": "en",
-        "SupportedCultures": ["zh-CN", "en-US"],
-        "TableSettings": {
-            "CheckboxColumnWidth": 36
-        },
-        "WebClientOptions": {
-            "EnableIpLocator": true
-        },
-        "IgnoreLocalizerMissing": true,
-        "StepSettings": {
-            "Short": "1",
-            "Int": "1",
-            "Long": "1",
-            "Float": "0.1",
-            "Double": "0.01",
-            "Decimal": "0.01"
-        },
-        "DefaultCultureInfo": "zh-CN"
-    }
-}
-```
-
-### Step 4: Create `App.razor` in the Components folder
-
-```html
-<!DOCTYPE html>
-<html lang="en" data-bs-theme='light'>
-
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="keywords" content="admin template,bootstrap,blazor,wasm,webassembly,UI,netcore,web,assembly">
-    <meta name="description" content="Admin management system based on Bootstrap and FreeSql, for enterprise-level backoffice products.">
-    <meta name="author" content="gudufy (84383822@qq.com) www.wang-zhan.com.cn">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <base href="/" />
-    <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor.FontAwesome/css/font-awesome.min.css"]" />
-    <link rel="stylesheet" href="@Assets["_content/BootstrapBlazor/css/bootstrap.blazor.bundle.min.css"]" />
-    <link rel="stylesheet" href="@Assets["_content/EasyAdminBlazor/ant.css"]">
-    <link rel="stylesheet" href="@Assets["_content/EasyAdminBlazor/adminblazor.css"]" />
-    <link rel="stylesheet" href="@Assets["EasyAdminBlazor.styles.css"]" />
-    <link rel="stylesheet" href="@Assets["EasyAdminBlazor.Test.styles.css"]" />
-    <title>Admin Management - EasyAdminBlazor</title>
-    <ImportMap></ImportMap>
-    <HeadOutlet @rendermode="new InteractiveServerRenderMode(false)" />
-</head>
-
-<body>
-    <Routes @rendermode="new InteractiveServerRenderMode(false)" />
-
-    <ReconnectorOutlet ReconnectInterval="5000" @rendermode="new InteractiveServerRenderMode(false)" />
-
-    <script Src="_content/BootstrapBlazor/js/bootstrap.blazor.bundle.min.js"></script>
-    <script src="_framework/blazor.web.js"></script>
-    <script src="@Assets["_content/EasyAdminBlazor/adminblazor.js"]"></script>
-    <script Src="@Assets["_content/EasyAdminBlazor.HtmlEditor/TinyMCEEditor.razor.js"]"></script>
-</body>
-
-</html>
-```
-
-### Step 5: Create `Routes.razor` in the Components folder
-
-```razor
-<Router AppAssembly="@typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(MainLayout).Assembly }">
-    <Found Context="routeData">
-        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
-    </Found>
-</Router>
-```
-
-### Step 6: Run the Project
-
-```bash
-dotnet run
-```
-
-Default admin account: `admin`, password: `123yyq`. Tenant default password is auto-generated based on the tenant code (e.g., `vip123`).
+After startup, open the admin login page: `http://localhost:PORT/admin/i4ByMAX4` (where `i4ByMAX4` is the default `AdminRouteSecret`; check the console log for the actual port). Default credentials: `admin` / `123yyq`.
 
 ---
 
-## 📚 Documentation
+## Documentation & Source
 
-| Module                             | Documentation                                    |
-| ---------------------------------- | ------------------------------------------------ |
-| Project Introduction               | [English](https://easyadmin.wang-zhan.com.cn/doc/项目介绍)                 |
-| Quick Start                        | [English](https://easyadmin.wang-zhan.com.cn/doc/快速上手)                 |
-| Starting a New Module              | [English](https://easyadmin.wang-zhan.com.cn/doc/开始一个新模块)           |
-| Menu Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/菜单管理)                 |
-| Role Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/角色管理)                 |
-| User Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/用户管理)                 |
-| Configuration Management           | [English](https://easyadmin.wang-zhan.com.cn/doc/参数配置)                 |
-| Data Dictionary                    | [English](https://easyadmin.wang-zhan.com.cn/doc/数据字典)                 |
-| Operation Log                      | [English](https://easyadmin.wang-zhan.com.cn/doc/操作日志)                 |
-| Login Log                          | [English](https://easyadmin.wang-zhan.com.cn/doc/登录日志)                 |
-| Error Log                          | [English](https://easyadmin.wang-zhan.com.cn/doc/错误日志)                 |
-| File Management                    | [English](https://easyadmin.wang-zhan.com.cn/doc/文件管理)                 |
-| Localization                       | [English](https://easyadmin.wang-zhan.com.cn/doc/多语言)                   |
-| Multi-Tenant                       | [English](https://easyadmin.wang-zhan.com.cn/doc/多租户)                   |
-| Data Permission                    | [English](https://easyadmin.wang-zhan.com.cn/doc/数据权限)                 |
-| Online Chat                        | [English](https://easyadmin.wang-zhan.com.cn/doc/在线聊天)                 |
-| Organization Management            | [English](https://easyadmin.wang-zhan.com.cn/doc/组织架构)                 |
-| Changelog                          | [English](https://easyadmin.wang-zhan.com.cn/doc/更新日志)                 |
-| AdminTable Component               | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminTable)               |
-| AdminCheckboxListGeneric Component | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminCheckboxListGeneric) |
-| AdminDictMultiSelect Component     | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminDictMultiSelect)     |
-| AdminDictSelect Component          | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminDictSelect)          |
-| AdminEditor Component              | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminEditor)              |
-| AdminFileInput Component           | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminFileInput)           |
-| AdminMultiSelect Component         | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminMultiSelect)         |
-| AdminSelectEntity Component        | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminSelectEntity)        |
-| AdminSelectEntityFilter Component  | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminSelectEntityFilter)  |
-| AdminSelectTable Component         | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminSelectTable)         |
-| AdminTree Component                | [English](https://easyadmin.wang-zhan.com.cn/doc/AdminTree)                |
+- Docs: <https://easyadmin.wang-zhan.com.cn/doc>
+- Source: <https://gitee.com/gudufy/EasyAdminBlazor>

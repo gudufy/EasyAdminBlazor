@@ -29,6 +29,9 @@
 
     <ReconnectorOutlet ReconnectInterval="5000" @rendermode="new InteractiveServerRenderMode(false)" />
 
+    @* 连接中断提示的中英文模板（框架内置语言包，可跟随系统语言切换） *@
+    <EasyAdminReconnector @rendermode="new InteractiveServerRenderMode(false)" />
+
     <script Src="_content/BootstrapBlazor/js/bootstrap.blazor.bundle.min.js"></script>
     <script src="_framework/blazor.web.js"></script>
     <script src="@Assets["_content/EasyAdminBlazor/adminblazor.js"]"></script>

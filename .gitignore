@@ -1,0 +1,4 @@
+/obj
+/bin
+# 运行时生成的 DataProtection 密钥（登录态加密用，不入库）
+/.aspnet/

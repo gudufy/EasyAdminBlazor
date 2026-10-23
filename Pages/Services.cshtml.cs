@@ -23,6 +23,6 @@ public class ServicesModel(ICmsContentService cms) : PageModel
 
     public async Task OnGet()
     {
-        Services = await cms.GetItemsAsync(DemoCmsContentTypes.Services, take: 100, onlyAudit: true, orderBy: "sort desc,createdTime desc");
+        Services = await cms.GetItemsAsync(DemoCmsContentTypes.Services, take: 100, orderBy: "sort desc,createdTime desc");
     }
 }

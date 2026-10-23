@@ -25,19 +25,16 @@ public class IndexModel(ICmsContentService cms) : PageModel
         Services = await cms.GetItemsAsync(
             DemoCmsContentTypes.Services,
             take: 3,
-            onlyAudit: true,
             orderBy: "sort desc,createdTime desc");
 
         Products = await cms.GetItemsAsync(
             DemoCmsContentTypes.Products,
             take: 6,
-            onlyAudit: true,
             orderBy: "createdTime desc");
 
         News = await cms.GetItemsAsync(
             DemoCmsContentTypes.News,
             take: 5,
-            onlyAudit: true,
             orderBy: "createdTime desc");
     }
 }

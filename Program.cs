@@ -18,6 +18,7 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
+var env = builder.Environment;
 
 builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
 {
@@ -29,6 +30,8 @@ builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
     AesKey = "AesKeyPlaceholder",    // AES加密密钥，长度32个字符
     AdminRouteSecret = "P0oVE6Di",   // 访问后台需带安全码，建议4-8个字符，如：P0oVE6Di，后台访问地址示例：/Admin/P0oVE6Di
     Assemblies = [typeof(Program).Assembly],
+    // DataProtection 密钥持久化目录：首次写密钥时自动创建，避免重启/发布后密钥环重建导致全员掉线
+    DataProtectionKeyPath = Path.Combine(env.ContentRootPath, ".aspnet", "DataProtection-Keys"),
     FreeSqlBuilder = a => a
         .UseConnectionString(DataType.Sqlite, configuration["ConnectionStrings:default"])
         .UseMonitorCommand(cmd => System.Console.WriteLine($"[{DateTime.Now.ToString("HH:mm:ss")}] {cmd.CommandText}\r\n"))//监听SQL语句
@@ -253,7 +256,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Produc
             Image = "/images/sample/product-1.svg",
             Data = CmsDataJson.SetString(CmsDataJson.SetString("{}", "price", "6980.00"), "stock", "999"),
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -265,7 +267,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Produc
             Image = "/images/sample/product-2.svg",
             Data = CmsDataJson.SetString(CmsDataJson.SetString("{}", "price", "9800.00"), "stock", "999"),
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -277,7 +278,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Produc
             Image = "/images/sample/product-3.svg",
             Data = CmsDataJson.SetString(CmsDataJson.SetString("{}", "price", "19800.00"), "stock", "999"),
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -289,7 +289,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Produc
             Image = "/images/sample/product-4.svg",
             Data = CmsDataJson.SetString(CmsDataJson.SetString("{}", "price", "3980.00"), "stock", "999"),
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -301,7 +300,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Produc
             Image = "/images/sample/product-5.svg",
             Data = CmsDataJson.SetString(CmsDataJson.SetString("{}", "price", "9600.00"), "stock", "999"),
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -313,7 +311,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Produc
             Image = "/images/sample/product-6.svg",
             Data = CmsDataJson.SetString(CmsDataJson.SetString("{}", "price", "6000.00"), "stock", "999"),
             Enable = true,
-            IsAudit = true
         }
     };
 
@@ -397,7 +394,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Servic
             Data = CmsDataJson.SetString("{}", "icon", "fa-solid fa-display"),
             Sort = 1,
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -409,7 +405,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Servic
             Data = CmsDataJson.SetString("{}", "icon", "fa-solid fa-mobile-screen"),
             Sort = 2,
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -421,7 +416,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Servic
             Data = CmsDataJson.SetString("{}", "icon", "fa-solid fa-cart-shopping"),
             Sort = 3,
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -433,7 +427,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Servic
             Data = CmsDataJson.SetString("{}", "icon", "fa-solid fa-pen-nib"),
             Sort = 4,
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -445,7 +438,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Servic
             Data = CmsDataJson.SetString("{}", "icon", "fa-solid fa-magnifying-glass-chart"),
             Sort = 5,
             Enable = true,
-            IsAudit = true
         },
         new()
         {
@@ -457,7 +449,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.Servic
             Data = CmsDataJson.SetString("{}", "icon", "fa-solid fa-code"),
             Sort = 6,
             Enable = true,
-            IsAudit = true
         }
     };
 
@@ -485,7 +476,6 @@ if (!fsql.Select<CmsData>().Any(a => a.ContentType == DemoCmsContentTypes.News))
         Content = "EasyAdminBlazor基于 .NET 10 + Blazor 技术栈的企业级后台管理框架，由 BootstrapBlazor 组件库驱动 UI，FreeSql 提供数据访问能力。功能全面、开箱即用、扩展灵活，完美兼容 PC 端与移动端小屏设备，是个人开发者接私活、外包项目的利器。",
         Data = newsData,
         Enable = true,
-        IsAudit = true
     };
     Stamp(article);
     newsArticleId = fsql.Insert(article).ExecuteIdentity();
@@ -502,47 +492,18 @@ if (newsArticleId > 0
     && !fsql.Select<CmsComment>().Any(a => a.ContentType == DemoCmsContentTypes.News
                                             && a.ContentId == newsArticleId))
 {
-    // 优先迁移旧 cms_data 里的 newsComments，迁移后评论走独立 cms_comment 表。
-    var legacyComments = fsql.Select<CmsData>()
-        .Where(a => a.ContentType == DemoCmsContentTypes.NewsComments)
-        .ToList()
-        .Where(a => CmsDataJson.GetString(a.Data, "articleId") == newsArticleId.ToString())
-        .OrderBy(a => a.Id)
-        .ToList();
-
-    if (legacyComments.Count > 0)
+    fsql.Insert(new CmsComment
     {
-        foreach (var old in legacyComments)
-        {
-            fsql.Insert(new CmsComment
-            {
-                ContentType = DemoCmsContentTypes.News,
-                ContentId = newsArticleId,
-                AuthorName = old.Title ?? "匿名",
-                Content = old.Content,
-                IsApproved = old.IsAudit,
-                ApprovedTime = old.IsAudit ? old.CreatedTime : null,
-                CreatedUserId = old.CreatedUserId,
-                CreatedUserName = old.CreatedUserName,
-                CreatedTime = old.CreatedTime ?? cmsNow
-            }).ExecuteAffrows();
-        }
-    }
-    else
-    {
-        fsql.Insert(new CmsComment
-        {
-            ContentType = DemoCmsContentTypes.News,
-            ContentId = newsArticleId,
-            AuthorName = "admin",
-            Content = "非常好用~~",
-            IsApproved = true,
-            ApprovedTime = cmsNow,
-            CreatedUserId = cmsActorId,
-            CreatedUserName = "admin",
-            CreatedTime = cmsNow
-        }).ExecuteAffrows();
-    }
+        ContentType = DemoCmsContentTypes.News,
+        ContentId = newsArticleId,
+        AuthorName = "admin",
+        Content = "非常好用~~",
+        IsApproved = true,
+        ApprovedTime = cmsNow,
+        CreatedUserId = cmsActorId,
+        CreatedUserName = "admin",
+        CreatedTime = cmsNow
+    }).ExecuteAffrows();
 }
 
 // 页面元素：布局元素按页面内容类型各存一份，后台每个页面的“元素”Tab 都能直接编辑。

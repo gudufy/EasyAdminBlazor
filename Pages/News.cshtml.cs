@@ -38,7 +38,6 @@ public class NewsModel(ICmsContentService cms, ICmsCommentService commentsServic
             categoryId,
             pageIndex: Math.Max(1, pageIndex),
             pageSize: PageSize,
-            onlyAudit: true,
             orderBy: "createdTime desc");
 
         News = page.Items;

@@ -34,7 +34,6 @@ public class ProductsModel(ICmsContentService cms) : PageModel
             DemoCmsContentTypes.Products,
             pageIndex: pageIndex,
             pageSize: PageSize,
-            onlyAudit: true,
             orderBy: "sort desc,id desc");
 
         Products = page.Items;
