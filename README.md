@@ -150,7 +150,7 @@ cd MyProjectName
 dotnet run
 ```
 
-运行后打开后台登录页：`http://localhost:端口/admin/i4ByMAX4`（`i4ByMAX4` 是默认的 `AdminRouteSecret` 安全码，端口以控制台启动日志里的监听地址为准）。默认账号 `admin`，密码 `123yyq`。
+运行后打开后台登录页：`http://localhost:端口/admin/{安全码}`。安全码是首次启动时随机生成的 8 位字符，会打印在控制台启动日志里（同时保存在 `.aspnet/admin-route-secret.txt`，重启不变）；端口同样以启动日志为准。默认账号 `admin`，密码 `123yyq`。
 
 ---
 

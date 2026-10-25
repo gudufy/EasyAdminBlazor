@@ -22,6 +22,7 @@
     "内置用户管理、角色权限、菜单配置、操作日志等模块，还支持多租户、实时聊天、定时任务。": "Built-in user management, role permissions, menu configuration, operation logs, with multi-tenant, real-time chat, and scheduled tasks.",
     "🎯 适合谁？": "🎯 Who is it for?",
     "个人开发者": "Independent Developers",
+    "需要源码深度定制": "Needs source code for deep customization",
     "外包接单": "Freelancers",
     "小团队": "Small Teams",
     "SaaS 创业者": "SaaS Entrepreneurs",
@@ -37,6 +38,7 @@
     "✅ 实时聊天": "✅ Real-time Chat",
     "📘 查看文档": "📘 View Docs",
     "🔑 获取源码": "🔑 Get Source Code",
+    "框架免费使用，可商用": "Free for commercial use",
     "加载中...": "Loading..."
   },
   "EasyAdminBlazor.Test.Blog.Article": {

@@ -1,5 +1,7 @@
 @* 前台公共布局（corporate 模板：Tailwind CSS，标准企业站 5 个导航：首页/服务/产品/新闻/联系我们 + 后台入口）。
-   ADAPT: 站点名、联系方式、页脚、导航链接按客户站点调整；后台入口地址按 AdminRouteSecret 调整；Tailwind 走 Play CDN，交付部署时可替换为本地构建产物。 *@
+   ADAPT: 站点名、联系方式、页脚、导航链接按客户站点调整；Tailwind 走 Play CDN，交付部署时可替换为本地构建产物。
+   注意：导航里的「后台管理」按钮会把后台安全码写进公开页面，正式上线前建议删掉该按钮。 *@
+@inject IWebHostEnvironment HostEnv
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -45,7 +47,7 @@
                 <a class="text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600" href="/Products">产品</a>
                 <a class="text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600" href="/News">新闻</a>
                 <a class="text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600" href="/Contact">联系我们</a>
-                <a class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" href="/Admin/P0oVE6Di">后台管理</a>
+                <a class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-500 hover:text-indigo-600" href="/Admin/@AdminRouteSecretProvider.GetOrCreate(HostEnv.ContentRootPath)">后台管理</a>
             </div>
             <button id="navToggle" type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden" aria-label="切换导航" aria-expanded="false">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -59,7 +61,7 @@
             <a class="block py-2 text-sm font-medium text-slate-600 hover:text-indigo-600" href="/Products">产品</a>
             <a class="block py-2 text-sm font-medium text-slate-600 hover:text-indigo-600" href="/News">新闻</a>
             <a class="block py-2 text-sm font-medium text-slate-600 hover:text-indigo-600" href="/Contact">联系我们</a>
-            <a class="mt-2 inline-block rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 hover:border-indigo-500 hover:text-indigo-600" href="/Admin/P0oVE6Di">后台管理</a>
+            <a class="mt-2 inline-block rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 hover:border-indigo-500 hover:text-indigo-600" href="/Admin/@AdminRouteSecretProvider.GetOrCreate(HostEnv.ContentRootPath)">后台管理</a>
         </div>
     </nav>
     <main class="flex-1">

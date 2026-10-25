@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "gudufy",
+  "classifications": [ "Web/Blazor", "EasyAdminBlazor", "Admin Dashboard" ],
+  "name": "EasyAdminBlazor 后台管理系统",
+  "description": "基于 EasyAdminBlazor 的企业级后台管理框架，内置用户管理、权限控制、多租户等模块",
+  "identity": "EasyAdminBlazor.Templates.WebApp",
+  "groupIdentity": "EasyAdminBlazor.Templates",
+  "shortName": "easyadmin",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "EasyAdminBlazorDemo",
+  "preferNameDirectory": true,
+  "primaryOutputs": [
+    { "path": "EasyAdminBlazorDemo.csproj" }
+  ],
+  "symbols": {
+    "AesKey": {
+      "type": "generated",
+      "generator": "guid",
+      "replaces": "AesKeyPlaceholder",
+      "parameters": {
+        "format": "N"
+      }
+    }
+  },
+  "postActions": [
+    {
+      "description": "还原依赖包",
+      "manualInstructions": [ { "text": "执行 dotnet restore" } ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true,
+      "args": { "files": [ "0" ] }
+    }
+  ]
+}

@@ -153,7 +153,7 @@ cd MyProjectName
 dotnet run
 ```
 
-After startup, open the admin login page: `http://localhost:PORT/admin/i4ByMAX4` (where `i4ByMAX4` is the default `AdminRouteSecret`; check the console log for the actual port). Default credentials: `admin` / `123yyq`.
+After startup, open the admin login page: `http://localhost:PORT/admin/{secret}`. The secret is an 8-character code generated randomly on first startup; it is printed in the console log (and kept in `.aspnet/admin-route-secret.txt`, so it survives restarts). Check the console log for the actual port as well. Default credentials: `admin` / `123yyq`.
 
 ---
 

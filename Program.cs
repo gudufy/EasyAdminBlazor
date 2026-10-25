@@ -22,13 +22,17 @@ var env = builder.Environment;
 
 builder.AddEasyAdminBlazor(new EasyAdminBlazorOptions
 {
-    CopyRight = "Copyright © 2025-2026 EasyAdminBlazor. All rights reserved.",    // 版权信息，显示在登录页和后台页脚
+    CopyRight = "Copyright © 2025-2026 EasyAdminBlazor",    // 版权信息，显示在登录页和后台页脚
     EnableLoginCaptcha = true,
     EnableLocalization = true,
     EnableMessage = true,
-    ShowHelp = false,
+    ShowHelp = false,          // 不显示页头「帮助文档」；页头「获取源码」由 ShowSourceLink 单独控制（默认开启）
+    ShowSourceLink = true,     // 后台页头显示「获取源码」入口；已购买源码授权的项目可改为 false 去掉
     AesKey = "AesKeyPlaceholder",    // AES加密密钥，长度32个字符
-    AdminRouteSecret = "P0oVE6Di",   // 访问后台需带安全码，建议4-8个字符，如：P0oVE6Di，后台访问地址示例：/Admin/P0oVE6Di
+    // 后台路由安全码：首次启动随机生成 8 位并落盘（.aspnet/admin-route-secret.txt），之后一直复用。
+    // 不写死固定值，是为了让每个客户的后台入口地址都不同 —— 写死的值所有人相同，
+    // 扫描器拿到一个就能扫遍所有用模板建出来的站点。实际访问地址会在启动日志里打印。
+    AdminRouteSecret = AdminRouteSecretProvider.GetOrCreate(env.ContentRootPath),
     Assemblies = [typeof(Program).Assembly],
     // DataProtection 密钥持久化目录：首次写密钥时自动创建，避免重启/发布后密钥环重建导致全员掉线
     DataProtectionKeyPath = Path.Combine(env.ContentRootPath, ".aspnet", "DataProtection-Keys"),
@@ -596,5 +600,8 @@ EnsureElement(DemoCmsContentTypes.Privacy, "PRIVACY_CONTENT", privacyContent);
 // cms_field 由 [CmsPage] / CmsFieldProvisioner 在 CMS 启动时自动同步，这里不重复维护。
 // cms_page_seo 当前演示库没有配置，保持为空，可在后台各页面的 SEO Tab 中填写。
 #endregion
+
+// 打印后台访问地址：安全码是随机生成的，客户第一次运行靠这行找到后台入口
+Console.WriteLine($"后台访问地址：/Admin/{AdminRouteSecretProvider.GetOrCreate(env.ContentRootPath)}");
 
 app.Run();
