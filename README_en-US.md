@@ -47,7 +47,7 @@ Admins click **Check for updates → Upgrade now** in the admin UI: the system s
 - **Deployment aware**: `Direct` / `WindowsService` / `Systemd` / `External`; automatically disabled for IIS in-process hosting
 - **Standalone extension**: without the package there is no footer entry, no `/health` and no publish hook, so existing projects behave exactly as before
 
-See [Application Upgrade](https://easyadmin.wang-zhan.com.cn/doc/应用升级_en-US) for details.
+See [Application Upgrade](https://easyadmin.wang-zhan.com.cn/en-US/doc/应用升级) for details.
 
 ### Multi-Tenancy (SaaS)
 
@@ -96,15 +96,15 @@ Add capabilities on demand via extension packages:
 | `EasyAdminBlazor.Print`       | Print templates / report designer                                       |
 | `EasyAdminBlazor.CodeGenerator` | Visual CRUD code generator                                            |
 | `EasyAdminBlazor.Cms`         | Content management (content types / categories / page elements / comments) and front-office content driving |
-| `EasyAdminBlazor.Sms`         | Aggregated SMS (Aliyun / Tencent / SendCloud, self-computed signatures, OTP, send logs), [docs](/doc/短信扩展_en-US) |
+| `EasyAdminBlazor.Sms`         | Aggregated SMS (Aliyun / Tencent / SendCloud, self-computed signatures, OTP, send logs), [docs](https://easyadmin.wang-zhan.com.cn/en-US/doc/短信扩展) |
 | `EasyAdminBlazor.AliyunSms`   | Aliyun SMS sending (legacy extension, no longer maintained — use `Sms` for new projects) |
 | `EasyAdminBlazor.MultiLang`   | Localized business data (translation tables + `.FromLang()` + language tabs) |
 | `EasyAdminBlazor.AI`          | AI assistant (chat, model management, Function Calling, tool-call auditing) |
-| `EasyAdminBlazor.BotGuard`    | Access gate (crawler checks + JS PoW + IP rate limiting, off by default, middleware must be mounted explicitly), [docs](/doc/人机识别与访问闸门_en-US) |
+| `EasyAdminBlazor.BotGuard`    | Access gate (crawler checks + JS PoW + IP rate limiting, off by default, middleware must be mounted explicitly), [docs](https://easyadmin.wang-zhan.com.cn/en-US/doc/人机识别与访问闸门) |
 
-The `AI`, `MultiLang` and `BotGuard` extensions are **not published to the public NuGet feed**; they are included for paid source-code licensees (reference the projects under `Extensions/` directly). For every configuration key, default and constraint, see the [Configuration Reference](/doc/配置参考_en-US).
+The `AI`, `MultiLang` and `BotGuard` extensions are **not published to the public NuGet feed**; they are included for paid source-code licensees (reference the projects under `Extensions/` directly). For every configuration key, default and constraint, see the [Configuration Reference](https://easyadmin.wang-zhan.com.cn/en-US/doc/配置参考).
 
-Your own feature can be packaged the same way — see [How to Build Your Own Extension](https://easyadmin.wang-zhan.com.cn/doc/如何自建扩展).
+Your own feature can be packaged the same way — see [How to Build Your Own Extension](https://easyadmin.wang-zhan.com.cn/en-US/doc/如何自建扩展).
 
 ### Security Features
 

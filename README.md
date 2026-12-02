@@ -92,13 +92,13 @@
 | `EasyAdminBlazor.Print`       | 打印模板、报表设计器                                       |
 | `EasyAdminBlazor.CodeGenerator` | 可视化 CRUD 代码生成                                     |
 | `EasyAdminBlazor.Cms`         | 内容管理（内容类型/分类/页面元素/评论）与前台内容驱动      |
-| `EasyAdminBlazor.Sms`         | 聚合短信（阿里云 / 腾讯云 / SendCloud，自算签名、验证码、发送日志），[文档](/doc/短信扩展) |
+| `EasyAdminBlazor.Sms`         | 聚合短信（阿里云 / 腾讯云 / SendCloud，自算签名、验证码、发送日志），[文档](https://easyadmin.wang-zhan.com.cn/doc/短信扩展) |
 | `EasyAdminBlazor.AliyunSms`   | 阿里云短信发送（旧扩展，不再维护，新项目请用 `Sms`）      |
 | `EasyAdminBlazor.MultiLang`   | 业务数据多语言（译文表 + `.FromLang()` + 编辑窗语言 Tab）  |
 | `EasyAdminBlazor.AI`          | AI 助手（对话、模型管理、Function Calling、工具调用审计）  |
-| `EasyAdminBlazor.BotGuard`    | 访问闸门（蜘蛛校验 + JS PoW + IP 限流，默认关、需显式挂中间件），[文档](/doc/人机识别与访问闸门) |
+| `EasyAdminBlazor.BotGuard`    | 访问闸门（蜘蛛校验 + JS PoW + IP 限流，默认关、需显式挂中间件），[文档](https://easyadmin.wang-zhan.com.cn/doc/人机识别与访问闸门) |
 
-`AI`、`MultiLang`、`BotGuard` 三个扩展**不发公共 NuGet 包**，源码付费用户可享（源码内 `Extensions/` 下直接引用工程）。全部配置的键、默认值与约束见[配置参考](/doc/配置参考)。
+`AI`、`MultiLang`、`BotGuard` 三个扩展**不发公共 NuGet 包**，源码付费用户可享（源码内 `Extensions/` 下直接引用工程）。全部配置的键、默认值与约束见[配置参考](https://easyadmin.wang-zhan.com.cn/doc/配置参考)。
 
 自己的功能也能封成这样的扩展包，做法见 [如何自建扩展](https://easyadmin.wang-zhan.com.cn/doc/如何自建扩展)。
 
