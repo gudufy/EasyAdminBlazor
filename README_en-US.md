@@ -5,7 +5,7 @@
     <a href="README.md">中文</a>
 </p>
 
-**EasyAdminBlazor** is an admin framework built on **.NET 10 + Blazor**, with **BootstrapBlazor** driving the UI and **FreeSql** handling data access. Core features and extensions are decoupled — reference an extension only when you need it.
+**EasyAdminBlazor** is an admin framework built on **.NET 10 / .NET 11 + Blazor**, with **BootstrapBlazor** driving the UI and **FreeSql** handling data access. Core features and extensions are decoupled — reference an extension only when you need it.
 
 **Official Website**: [https://easyadmin.wang-zhan.com.cn](https://easyadmin.wang-zhan.com.cn)
 
@@ -26,7 +26,7 @@ Core and extension features are decoupled. Install only the NuGet packages you n
 | Configuration   | Dynamic system parameters, DB-backed, centralized third-party service config                                                                  |
 | Dictionary      | Generic dictionary tables, dropdown/multi-select, batch import/export                                                                         |
 | Logging         | Operation logs (field-level change details), login logs (IP/city/browser/device), error logs (TraceId)                                        |
-| File Management | Upload/download, image compression/WebP conversion, group management, controlled private file download                                        |
+| File Management | Upload/download, image compression/WebP conversion, group management, private files stored outside wwwroot (download endpoint implemented by the host app) |
 | Code Generator  | Visual CRUD page generation (local dev only; extension `EasyAdminBlazor.CodeGenerator`)                                                       |
 | Print Template  | Visual template designer, integrates with AdminTable, one-click print (extension `EasyAdminBlazor.Print`)                                     |
 | Message Center  | In-site messages, system notifications                                                                                                        |
@@ -51,15 +51,15 @@ See [Application Upgrade](https://easyadmin.wang-zhan.com.cn/doc/应用升级_en
 
 ### Multi-Tenancy (SaaS)
 
-- **Independent databases**: Each tenant gets its own database with physical data isolation
-- **Host-based resolution**: Automatically identifies the current tenant from the request Host — zero configuration
-- **Menu permission isolation**: Each tenant can be assigned its own set of menus
+- **Dedicated or shared databases**: `StorageMode` chooses a database per tenant (physical isolation) or a shared database per group; `DeploymentMode` distinguishes platform-hosted from self-hosted instances
+- **Host-based resolution**: Automatically identifies the current tenant from the request Host — zero configuration; the domain-resolution contract now lives in the framework (`ITenantDomainResolver`)
+- **Plan-controlled menus**: once a tenant is bound to a plan, the menus ticked in that plan (including ancestor groups and button permissions) are provisioned into a dedicated tenant database (shared tenants keep a single menu catalogue in the main database) — a single write path for feature scope; plus expiry dates and per-tenant user limits
 - **File storage isolation**: Uploads are stored per tenant code directory
 - **Cache & lock isolation**: Memory cache / Redis keys / distributed locks are all prefixed with `tenant:{code}:`
 
 ### Multi-Language
 
-Built-in localization, switchable at runtime.
+Three layers: UI localisation (switchable at runtime), localized business data (the `EasyAdminBlazor.MultiLang` extension — translation tables + `.FromLang()` + language tabs in edit dialogs), and front-office URL language prefixes (`EnableLangRoute`, `/en-US/…` renders in English, off by default). CMS content and page SEO pick up translations automatically when MultiLang is installed.
 
 ### Theme Color Switching
 
@@ -95,6 +95,14 @@ Add capabilities on demand via extension packages:
 | `EasyAdminBlazor.Approval`    | Lightweight multi-level approval (state machine)                        |
 | `EasyAdminBlazor.Print`       | Print templates / report designer                                       |
 | `EasyAdminBlazor.CodeGenerator` | Visual CRUD code generator                                            |
+| `EasyAdminBlazor.Cms`         | Content management (content types / categories / page elements / comments) and front-office content driving |
+| `EasyAdminBlazor.Sms`         | Aggregated SMS (Aliyun / Tencent / SendCloud, self-computed signatures, OTP, send logs), [docs](/doc/短信扩展_en-US) |
+| `EasyAdminBlazor.AliyunSms`   | Aliyun SMS sending (legacy extension, no longer maintained — use `Sms` for new projects) |
+| `EasyAdminBlazor.MultiLang`   | Localized business data (translation tables + `.FromLang()` + language tabs) |
+| `EasyAdminBlazor.AI`          | AI assistant (chat, model management, Function Calling, tool-call auditing) |
+| `EasyAdminBlazor.BotGuard`    | Access gate (crawler checks + JS PoW + IP rate limiting, off by default, middleware must be mounted explicitly), [docs](/doc/人机识别与访问闸门_en-US) |
+
+The `AI`, `MultiLang` and `BotGuard` extensions are **not published to the public NuGet feed**; they are included for paid source-code licensees (reference the projects under `Extensions/` directly). For every configuration key, default and constraint, see the [Configuration Reference](/doc/配置参考_en-US).
 
 Your own feature can be packaged the same way — see [How to Build Your Own Extension](https://easyadmin.wang-zhan.com.cn/doc/如何自建扩展).
 
@@ -109,7 +117,8 @@ Your own feature can be packaged the same way — see [How to Build Your Own Ext
 - Login tickets bound to issuing tenant and timestamp; Host whitelist prevents tenant-switching via forged Host header
 - SSRF hardening: per-hop address validation, no HTTPS downgrade, pinned validated IP against DNS rebinding
 - XSS sanitization: applied to in-site messages, approval comments, and chat Markdown
-- Controlled private file download endpoint with login / tenant / file record / authorization checks
+- Private upload (set `FileSettings:PrivateRoot` to store outside wwwroot; downloads go through a business endpoint with ownership checks)
+- Access-gate extension `EasyAdminBlazor.BotGuard`: crawler IP verification, JS PoW challenges on anonymous pages, per-IP sliding-window rate limiting and a global concurrency cap (off by default, middleware must be mounted explicitly by the host)
 
 ---
 
@@ -117,7 +126,7 @@ Your own feature can be packaged the same way — see [How to Build Your Own Ext
 
 | Layer            | Technology                                            |
 | ---------------- | ----------------------------------------------------- |
-| Framework        | .NET 10                                               |
+| Framework        | .NET 10 / .NET 11                                    |
 | UI               | Blazor Server / BootstrapBlazor                       |
 | ORM              | FreeSql (MySQL, Sqlite, PostgreSQL, SQL Server, etc.) |
 | Real-time        | SignalR                                               |
@@ -135,7 +144,7 @@ Your own feature can be packaged the same way — see [How to Build Your Own Ext
 
 ### Requirements
 
-- .NET 10 SDK
+- .NET 10 or .NET 11 SDK
 - Database: New projects created from the template default to SQLite — zero config to get running. For production, switch to MySQL 8.0+, SQL Server, PostgreSQL, or any other FreeSql-supported database.
 - (Optional) Redis — required for chat, distributed cache, and other extension features.
 
@@ -155,9 +164,51 @@ dotnet run
 
 After startup, open the admin login page: `http://localhost:PORT/admin/{secret}`. The secret is an 8-character code generated randomly on first startup; it is printed in the console log (and kept in `.aspnet/admin-route-secret.txt`, so it survives restarts). Check the console log for the actual port as well. Default credentials: `admin` / `123yyq`.
 
+### Source-licensed customers: reference the source directly
+
+If you bought a source license and want your project to reference **the framework source you received** instead of the public NuGet packages, replace the package references in the generated project with project references:
+
+```xml
+<ItemGroup>
+  <!-- The framework project -->
+  <ProjectReference Include="..\EasyAdminBlazor\EasyAdminBlazor\EasyAdminBlazor.csproj" />
+  <!-- Extensions are referenced as needed: one project per folder under Extensions/ -->
+  <ProjectReference Include="..\EasyAdminBlazor\Extensions\EasyAdminBlazor.Cms\EasyAdminBlazor.Cms.csproj" />
+</ItemGroup>
+```
+
+A few notes:
+
+- **No need to reference the core library**: `EasyAdminBlazor.Core` comes transitively from the main framework project
+- **Extensions are independent**: reference the project of each extension you need (one project per folder under `Extensions/`)
+- **No longer tied to the framework's NuGet version**: upgrading the framework means updating that source tree; only third-party dependencies (BootstrapBlazor, FreeSql, ...) still come from NuGet
+- **Publishing is unaffected**: project references only apply at build time, so your application still publishes to a deployable artifact with `dotnet publish`
+- **Portability**: keep the framework source next to your project (e.g. `../EasyAdminBlazor`) and avoid absolute or cross-drive relative paths, otherwise nobody else can clone and build your project
+
 ---
 
 ## Documentation & Source
 
 - Docs: <https://easyadmin.wang-zhan.com.cn/doc>
 - Source: <https://gitee.com/gudufy/EasyAdminBlazor>
+
+---
+
+## Commercial License & Source Code
+
+**The framework itself is free to use** (NuGet package, including commercial projects); **the source code is a paid license**. Once purchased you may modify it freely, build on top of it, and ship closed-source results to your own clients.
+
+| Capability | Free (NuGet) | Source License |
+| --- | :---: | :---: |
+| All features: admin, RBAC, multi-tenant, scheduler, ... | ✅ | ✅ |
+| Commercial use, private deployment, delivery to clients | ✅ | ✅ |
+| View and modify the framework source | ❌ | ✅ |
+| Deep customization of the framework itself (base classes, built-in modules) | ❌ | ✅ |
+| Lifetime updates | Community cadence | ✅ |
+| One-on-one technical support | ❌ | Optional (1 year) |
+
+- Pricing and purchase: <https://easyadmin.wang-zhan.com.cn/pay>
+- License agreement: [Free use license (NuGet package)](LICENSE), [Source code commercial license](LICENSE-SOURCE)
+- Contact: 84383822@qq.com
+
+> Projects that have purchased the source license can set `ShowSourceLink = false` in `AddEasyAdminBlazor` to remove the "Get Source Code" entry from the admin header.
